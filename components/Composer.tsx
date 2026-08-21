@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { t, type Lang } from "@/lib/i18n";
 import { VoiceButton } from "./VoiceButton";
 
@@ -9,10 +9,13 @@ export function Composer({
   lang,
   onSubmit,
   disabled,
+  chips,
 }: {
   lang: Lang;
   onSubmit: (text: string) => void;
   disabled?: boolean;
+  /** Optional quick-reply chips, scrolled horizontally above the field. */
+  chips?: string[];
 }) {
   const [value, setValue] = useState("");
 
@@ -24,27 +27,45 @@ export function Composer({
   };
 
   return (
-    <div className="flex w-full items-center gap-2 border-t border-outline-variant bg-surface-container-low p-3">
-      <VoiceButton lang={lang} disabled={disabled} onResult={(text) => onSubmit(text)} />
-      <input
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") submit();
-        }}
-        placeholder={t(lang, "placeholder")}
-        disabled={disabled}
-        className="min-w-0 flex-1 rounded-md3-full border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-md3-body-lg text-on-surface outline-none placeholder:text-on-surface-variant focus:border-primary disabled:opacity-60"
-      />
-      <button
-        type="button"
-        onClick={submit}
-        disabled={disabled || !value.trim()}
-        aria-label="Send"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md3-full bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
-      >
-        <Send className="h-5 w-5" />
-      </button>
+    <div className="material w-full border-t border-separator">
+      {chips && chips.length > 0 ? (
+        <div className="flex gap-2 overflow-x-auto px-3 pt-3" style={{ scrollbarWidth: "none" }}>
+          {chips.map((chip) => (
+            <button
+              key={chip}
+              type="button"
+              onClick={() => onSubmit(chip)}
+              disabled={disabled}
+              className="press shrink-0 whitespace-nowrap rounded-pill border border-accent px-3 py-1.5 text-subheadline text-accent disabled:opacity-40"
+            >
+              {chip}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div className="flex w-full items-center gap-2 p-3">
+        <VoiceButton lang={lang} disabled={disabled} onResult={(text) => onSubmit(text)} />
+        <input
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") submit();
+          }}
+          placeholder={t(lang, "placeholder")}
+          disabled={disabled}
+          className="min-w-0 flex-1 rounded-pill bg-fill px-3 text-body text-label outline-none placeholder:text-label-tertiary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
+          style={{ height: 44 }}
+        />
+        <button
+          type="button"
+          onClick={submit}
+          disabled={disabled || !value.trim()}
+          aria-label="Send"
+          className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <ArrowUp size={20} strokeWidth={1.75} />
+        </button>
+      </div>
     </div>
   );
 }

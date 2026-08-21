@@ -148,11 +148,15 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
-        {messages.map((msg) => {
+        {messages.map((msg, msgIndex) => {
+          const delay = `${Math.min(msgIndex, 4) * 80}ms`;
           if (msg.role === "user") {
             return (
               <div key={msg.id} className="flex justify-end">
-                <div className="max-w-[85%] rounded-md3-lg rounded-tr-sm bg-primary-container px-4 py-2.5 text-md3-body-lg text-on-primary-container">
+                <div
+                  style={{ borderBottomRightRadius: "var(--radius-field)", animationDelay: delay }}
+                  className="animate-rise-fade max-w-[85%] rounded-card bg-accent px-4 py-2.5 text-body text-on-accent"
+                >
                   {msg.text}
                 </div>
               </div>
@@ -161,7 +165,10 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
           if (msg.kind === "text") {
             return (
               <div key={msg.id} className="flex justify-start">
-                <div className="max-w-[85%] rounded-md3-lg rounded-tl-sm bg-surface-container px-4 py-2.5 text-md3-body-lg text-on-surface">
+                <div
+                  style={{ borderBottomLeftRadius: "var(--radius-field)", animationDelay: delay }}
+                  className="animate-rise-fade max-w-[85%] rounded-card border border-separator bg-surface px-4 py-2.5 text-body text-label"
+                >
                   {msg.text}
                 </div>
               </div>
@@ -170,29 +177,40 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
           return (
             <div key={msg.id} className="flex flex-col gap-3">
               {msg.cards.map((card, i) => (
-                <MachineCard
-                  key={card.product.id}
-                  card={card}
-                  index={i}
-                  cards={msg.cards}
-                  need={msg.need}
-                  lang={lang}
-                  onAskWhatsApp={handleAskWhatsApp}
-                />
+                <div key={card.product.id} className="animate-rise-fade" style={{ animationDelay: `${i * 80}ms` }}>
+                  <MachineCard
+                    card={card}
+                    index={i}
+                    cards={msg.cards}
+                    need={msg.need}
+                    lang={lang}
+                    onAskWhatsApp={handleAskWhatsApp}
+                  />
+                </div>
               ))}
             </div>
           );
         })}
         {loading ? (
           <div className="flex justify-start">
-            <div className="max-w-[85%] animate-pulse rounded-md3-lg rounded-tl-sm bg-surface-container px-4 py-2.5 text-md3-body-lg text-on-surface-variant">
-              {t(lang, "thinking")}
+            <div
+              style={{ borderBottomLeftRadius: "var(--radius-field)" }}
+              className="flex max-w-[85%] items-center gap-1.5 rounded-card border border-separator bg-surface px-4 py-3.5"
+            >
+              <span className="dot-pulse h-1.5 w-1.5 rounded-pill bg-label-tertiary" style={{ animationDelay: "0ms" }} />
+              <span className="dot-pulse h-1.5 w-1.5 rounded-pill bg-label-tertiary" style={{ animationDelay: "150ms" }} />
+              <span className="dot-pulse h-1.5 w-1.5 rounded-pill bg-label-tertiary" style={{ animationDelay: "300ms" }} />
             </div>
           </div>
         ) : null}
         <div ref={bottomRef} />
       </div>
-      <Composer lang={lang} onSubmit={(text) => void runTurn(text)} disabled={loading} />
+      <Composer
+        lang={lang}
+        onSubmit={(text) => void runTurn(text)}
+        disabled={loading}
+        chips={messages.length <= 1 ? (t(lang, "chips") as string[]) : undefined}
+      />
     </div>
   );
 }

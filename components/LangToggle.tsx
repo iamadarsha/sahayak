@@ -6,17 +6,15 @@ const LANGS: Lang[] = ["en", "hi", "bn"];
 
 export function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
   return (
-    <div className="flex items-center gap-1 rounded-md3-full bg-surface-container p-1">
+    <div className="flex items-center gap-0.5 rounded-pill bg-fill p-0.5" role="group">
       {LANGS.map((l) => (
         <button
           key={l}
           type="button"
           onClick={() => onChange(l)}
           aria-pressed={lang === l}
-          className={`rounded-md3-full px-3 py-1.5 text-md3-label-lg font-semibold transition-colors ${
-            lang === l
-              ? "bg-primary text-primary-foreground"
-              : "text-on-surface-variant hover:bg-surface-container-high"
+          className={`press flex h-11 min-w-11 items-center justify-center rounded-pill px-3 text-subheadline font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+            lang === l ? "bg-surface text-label shadow-float" : "text-label-secondary"
           }`}
         >
           {LANG_LABEL[l]}

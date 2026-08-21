@@ -64,6 +64,8 @@ export const STRINGS = {
     needMotor: 'Sold without a motor. Budget roughly ₹4,000–6,000 more, or buy the version with the motor fitted.',
     installOk: 'Installation partner available in your area.',
     installNo: 'No installation partner in your area yet — you will need a local electrician for the motor.',
+    // Added for the Apple HIG redesign's Landing hero footnote — not in the original 43.
+    noAccountNeeded: 'No account needed. Ask anything.',
   },
 
   hi: {
@@ -115,6 +117,7 @@ export const STRINGS = {
     needMotor: 'इसमें मोटर नहीं है। लगभग ₹4,000–6,000 और लगेंगे, या मोटर लगी हुई मशीन लीजिए।',
     installOk: 'आपके इलाके में लगवाने वाला उपलब्ध है।',
     installNo: 'आपके इलाके में अभी लगवाने वाला नहीं है — मोटर के लिए स्थानीय इलेक्ट्रीशियन चाहिए होगा।',
+    noAccountNeeded: 'खाता बनाने की ज़रूरत नहीं। कुछ भी पूछिए।',
   },
 
   bn: {
@@ -166,6 +169,7 @@ export const STRINGS = {
     needMotor: 'এতে মোটর নেই। আরও প্রায় ₹৪,০০০–৬,০০০ লাগবে, বা মোটর লাগানো সংস্করণ নিন।',
     installOk: 'আপনার এলাকায় বসানোর লোক আছে।',
     installNo: 'আপনার এলাকায় এখনও বসানোর লোক নেই — মোটরের জন্য স্থানীয় ইলেকট্রিশিয়ান লাগবে।',
+    noAccountNeeded: 'অ্যাকাউন্ট লাগবে না। যা খুশি জিজ্ঞাসা করুন।',
   },
 } as const;
 

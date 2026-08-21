@@ -1,30 +1,52 @@
 "use client";
 
+import { Leaf, Zap, Wrench, ChevronRight } from "lucide-react";
 import { t, type Lang } from "@/lib/i18n";
 import { Composer } from "./Composer";
+import { VoiceButton } from "./VoiceButton";
+
+const CHIP_ICONS = [Leaf, Zap, Wrench, Wrench];
 
 export function Landing({ lang, onChip }: { lang: Lang; onChip: (text: string) => void }) {
   const chips = t(lang, "chips") as string[];
 
   return (
-    <div className="flex flex-1 flex-col">
-      <div className="flex flex-1 flex-col items-center justify-center gap-6 overflow-y-auto px-5 py-10 text-center">
+    <div className="flex flex-1 flex-col overflow-hidden">
+      <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-4 py-6">
+        <div className="flex flex-col gap-2 text-left">
+          <h1 className="max-w-[24ch] text-large-title font-bold text-label">{t(lang, "heroTitle")}</h1>
+          <p className="text-body text-label-secondary">{t(lang, "heroSub")}</p>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 rounded-card bg-accent-container p-5">
+          <div className="flex flex-col gap-1">
+            <span className="text-caption2 font-semibold uppercase tracking-wide text-accent">
+              {t(lang, "tagline")}
+            </span>
+            <span className="text-title3 font-semibold text-label">{t(lang, "placeholder")}</span>
+          </div>
+          <VoiceButton lang={lang} onResult={onChip} size={56} variant="filled" />
+        </div>
+
         <div className="flex flex-col gap-2">
-          <h1 className="text-md3-headline-lg font-bold text-on-surface">{t(lang, "heroTitle")}</h1>
-          <p className="text-md3-body-lg text-on-surface-variant">{t(lang, "heroSub")}</p>
+          {chips.map((chip, i) => {
+            const Icon = CHIP_ICONS[i % CHIP_ICONS.length];
+            return (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => onChip(chip)}
+                className="press flex min-h-14 w-full items-center gap-3 rounded-button bg-background-secondary px-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <Icon size={20} strokeWidth={1.75} className="shrink-0 text-label-secondary" />
+                <span className="flex-1 text-body text-label">{chip}</span>
+                <ChevronRight size={18} strokeWidth={1.75} className="shrink-0 text-label-tertiary" />
+              </button>
+            );
+          })}
         </div>
-        <div className="flex w-full max-w-sm flex-col gap-2">
-          {chips.map((chip) => (
-            <button
-              key={chip}
-              type="button"
-              onClick={() => onChip(chip)}
-              className="w-full rounded-md3-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-left text-md3-body-lg text-on-surface shadow-md3-1 transition-colors hover:bg-surface-container"
-            >
-              {chip}
-            </button>
-          ))}
-        </div>
+
+        <p className="text-center text-footnote text-label-secondary">{t(lang, "noAccountNeeded")}</p>
       </div>
       <Composer lang={lang} onSubmit={onChip} />
     </div>

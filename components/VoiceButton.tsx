@@ -38,10 +38,16 @@ export function VoiceButton({
   lang,
   onResult,
   disabled,
+  size = 44,
+  variant = "outline",
 }: {
   lang: Lang;
   onResult: (text: string) => void;
   disabled?: boolean;
+  /** Tap-target diameter in px — HIG minimum is 44. */
+  size?: number;
+  /** "outline" (composer, at rest bordered) or "filled" (Landing hero panel). */
+  variant?: "outline" | "filled";
 }) {
   const [supported, setSupported] = useState(true);
   const [listening, setListening] = useState(false);
@@ -60,13 +66,17 @@ export function VoiceButton({
     };
   }, []);
 
+  const dimension = { width: size, height: size };
+  const iconSize = size >= 56 ? 24 : 20;
+
   if (!supported) {
     return (
       <span
         title={t(lang, "voiceUnsupported")}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md3-full text-on-surface-variant/50"
+        style={dimension}
+        className="flex shrink-0 items-center justify-center rounded-pill text-label-tertiary"
       >
-        <MicOff className="h-5 w-5" />
+        <MicOff size={iconSize} strokeWidth={1.75} />
       </span>
     );
   }
@@ -98,21 +108,25 @@ export function VoiceButton({
     setListening(true);
   };
 
+  const restClasses =
+    variant === "filled"
+      ? "bg-accent text-on-accent"
+      : "border border-accent text-accent";
+
   return (
     <button
       type="button"
       onClick={toggle}
       disabled={disabled}
+      style={dimension}
       title={error ? t(lang, "voiceError") : undefined}
       aria-label={MIC_LABEL[lang]}
       aria-pressed={listening}
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md3-full transition-colors disabled:opacity-40 ${
-        listening
-          ? "bg-error text-on-error animate-mic-pulse"
-          : "bg-secondary-container text-on-secondary-container hover:opacity-90"
+      className={`press flex shrink-0 items-center justify-center rounded-pill transition-colors disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+        listening ? "bg-critical text-white animate-mic-pulse" : restClasses
       }`}
     >
-      <Mic className="h-5 w-5" />
+      <Mic size={iconSize} strokeWidth={1.75} />
     </button>
   );
 }

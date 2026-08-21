@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, TriangleAlert, CircleAlert, Star } from "lucide-react";
+import { Check, AlertTriangle, X, Star } from "lucide-react";
 import { t, type Lang, type StringKey } from "@/lib/i18n";
 import type { Need } from "@/lib/domain";
 import type { CatalogProduct } from "@/lib/catalog";
@@ -29,6 +29,12 @@ function productHref(p: CatalogProduct): string {
   return p.url;
 }
 
+const FLAG_STYLE = {
+  ok: { Icon: Check, color: "text-assured" },
+  warn: { Icon: AlertTriangle, color: "text-caution" },
+  block: { Icon: X, color: "text-critical" },
+} as const;
+
 export function MachineCard({
   card,
   index,
@@ -48,101 +54,107 @@ export function MachineCard({
   const label = rankLabel(t(lang, "rank"), index, cards);
   const reason = card.reasonHtml ?? buildReasonHtml(card, need, lang);
   const assumption = buildAssumptionText(card, lang);
+  const showDiscount = p.mrp !== null && p.mrp > p.price;
 
-  const flagIcon = { ok: Check, warn: TriangleAlert, block: CircleAlert }[card.powerFit.fit];
-  const flagColor = { ok: "text-secondary", warn: "text-tertiary", block: "text-error" }[card.powerFit.fit];
+  const flag = FLAG_STYLE[card.powerFit.fit];
+  const FlagIcon = flag.Icon;
 
   return (
-    <div className={`w-full overflow-hidden rounded-md3-lg border border-outline-variant bg-surface-container-lowest ${index === 0 ? "shadow-md3-2" : "shadow-md3-1"}`}>
+    <div className="w-full overflow-hidden rounded-card border border-separator bg-surface dark:border-transparent">
       <div className="flex flex-col gap-1.5 p-4">
-        <span className="w-fit rounded-md3-full bg-primary-container px-3 py-1 text-md3-label-lg font-semibold text-on-primary-container">
-          {label}
-        </span>
-        <h3 className="text-md3-title-lg font-semibold leading-tight text-on-surface">{p.name}</h3>
+        <span className="text-caption2 font-semibold uppercase tracking-wide text-accent">{label}</span>
+        <h3 className="line-clamp-3 text-title3 font-semibold leading-tight text-label">{p.name}</h3>
         {card.showRating && p.ratingValue ? (
-          <div className="flex items-center gap-1 text-md3-label-lg text-on-surface-variant">
-            <Star className="h-3.5 w-3.5 fill-tertiary text-tertiary" />
-            <span>{p.ratingValue.toFixed(1)}</span>
-            <span>({p.ratingCount})</span>
+          <div className="flex items-center gap-1 text-caption1 text-label-secondary">
+            <Star size={14} strokeWidth={1.75} className="fill-caution text-caution" />
+            <span className="tnum">{p.ratingValue.toFixed(1)}</span>
+            <span className="tnum">({p.ratingCount})</span>
           </div>
         ) : (
-          <span className="text-md3-label-lg text-on-surface-variant">{t(lang, "noReviews")}</span>
+          <span className="text-caption1 text-label-secondary">{t(lang, "noReviews")}</span>
         )}
-        <div className="flex items-baseline gap-2 pt-1">
-          <span className="text-md3-title-lg font-bold text-on-surface">{inr(p.price)}</span>
-          {p.mrp && p.mrp > p.price ? (
+        <div className="flex items-center gap-2 pt-1">
+          <span className="tnum text-title2 font-bold text-label">{inr(p.price)}</span>
+          {showDiscount ? (
             <>
-              <span className="text-md3-label-lg text-on-surface-variant line-through">{inr(p.mrp)}</span>
-              <span className="text-md3-label-lg font-medium text-secondary">{p.discountPct}% off</span>
+              <span className="tnum text-footnote text-label-secondary line-through">{inr(p.mrp as number)}</span>
+              <span className="rounded-badge bg-assured px-1.5 py-0.5 text-caption2 font-semibold text-white">
+                {p.discountPct}% off
+              </span>
             </>
           ) : null}
         </div>
       </div>
 
       {reason ? (
-        <div className="border-t border-outline-variant/60 bg-surface-container-low px-4 py-3">
+        <div className="mx-4 mb-4 rounded-button bg-background-secondary p-3">
           <p
-            className="text-md3-body-lg text-on-surface-variant [&_b]:font-semibold [&_b]:text-on-surface"
+            className="text-body text-label [&_b]:font-semibold"
             dangerouslySetInnerHTML={{ __html: reason }}
           />
           {assumption ? <Assumptions text={assumption} lang={lang} /> : null}
         </div>
       ) : null}
 
-      <div className="grid grid-cols-2 divide-x divide-outline-variant/60 border-t border-outline-variant/60">
+      <div className="grid grid-cols-2 divide-x divide-separator border-t border-separator">
         <div className="p-3">
-          <div className="text-md3-label-lg uppercase tracking-wide text-on-surface-variant">{t(lang, "emi")}</div>
-          <div className="text-md3-title-lg font-semibold text-on-surface">{inr(card.emi12)}</div>
+          <div className="text-caption2 font-semibold uppercase tracking-wide text-label-secondary">
+            {t(lang, "emi")}
+          </div>
+          <div className="tnum text-headline font-semibold text-assured">{inr(card.emi12)}</div>
         </div>
         <div className="p-3">
-          <div className="text-md3-label-lg uppercase tracking-wide text-on-surface-variant">{t(lang, "payback")}</div>
-          <div className="text-md3-title-lg font-semibold text-on-surface">
+          <div className="text-caption2 font-semibold uppercase tracking-wide text-label-secondary">
+            {t(lang, "payback")}
+          </div>
+          <div className="tnum text-headline font-semibold text-label">
             {card.paybackMonths ? `${card.paybackMonths} ${t(lang, "months")}` : "—"}
           </div>
         </div>
-        <div className="border-t border-outline-variant/60 p-3">
-          <div className="text-md3-label-lg uppercase tracking-wide text-on-surface-variant">{t(lang, "capacity")}</div>
-          <div className="text-md3-body-lg font-medium text-on-surface">
+        <div className="border-t border-separator p-3">
+          <div className="text-caption2 font-semibold uppercase tracking-wide text-label-secondary">
+            {t(lang, "capacity")}
+          </div>
+          <div className="tnum text-headline font-semibold text-label">
             {p.capacityKgHr ? `${p.capacityKgHr} ${t(lang, "kgHr")}` : p.ratedHp ? `${p.ratedHp} HP` : "—"}
           </div>
         </div>
-        <div className="border-t border-outline-variant/60 p-3">
-          <div className="text-md3-label-lg uppercase tracking-wide text-on-surface-variant">{t(lang, "delivery")}</div>
-          <div className="text-md3-body-lg font-medium text-on-surface">
+        <div className="border-t border-separator p-3">
+          <div className="text-caption2 font-semibold uppercase tracking-wide text-label-secondary">
+            {t(lang, "delivery")}
+          </div>
+          <div className="tnum text-headline font-semibold text-label">
             {card.zone.days} {t(lang, "days")}
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5 border-t border-outline-variant/60 px-4 py-3">
-        <div className={`flex items-start gap-2 text-md3-label-lg ${flagColor}`}>
-          {(() => {
-            const Icon = flagIcon;
-            return <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" />;
-          })()}
-          <span>{t(lang, card.powerFit.key as StringKey)}</span>
+      <div className="flex flex-col gap-2 border-t border-separator px-4 py-3">
+        <div className={`flex items-start gap-2 ${flag.color}`}>
+          <FlagIcon size={20} strokeWidth={1.75} className="mt-0.5 shrink-0" />
+          <span className="text-subheadline">{t(lang, card.powerFit.key as StringKey)}</span>
         </div>
         {!card.zone.installPartner ? (
-          <div className="flex items-start gap-2 text-md3-label-lg text-error">
-            <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            <span>{t(lang, "installNo")}</span>
+          <div className="flex items-start gap-2 text-caution">
+            <AlertTriangle size={20} strokeWidth={1.75} className="mt-0.5 shrink-0" />
+            <span className="text-subheadline">{t(lang, "installNo")}</span>
           </div>
         ) : null}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 border-t border-outline-variant/60 p-3">
+      <div className="grid grid-cols-2 gap-2 border-t border-separator p-3">
         <a
           href={productHref(p)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center rounded-md3-full bg-primary px-3 py-2.5 text-md3-label-lg font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          className="press flex h-11 items-center justify-center rounded-button bg-accent text-headline font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {t(lang, "viewProduct")}
         </a>
         <button
           type="button"
           onClick={() => onAskWhatsApp(p.name)}
-          className="flex items-center justify-center rounded-md3-full border border-outline px-3 py-2.5 text-md3-label-lg font-semibold text-on-surface transition-colors hover:bg-surface-container-high"
+          className="press flex h-11 items-center justify-center rounded-button bg-accent-container text-headline font-semibold text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {t(lang, "askWhatsApp")}
         </button>
