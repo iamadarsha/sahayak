@@ -1,5 +1,7 @@
 # Sahayak — a buying assistant for Toolsvilla
 
+**Live:** https://sahayak-seven-rouge.vercel.app
+
 Toolsvilla's own "Ask AI" is login-gated, English-only, and sits at the bottom of a
 product page, after the specs and the maintenance schedule — the highest-intent moment
 on the site, thrown away. **Sahayak is what it looks like as the front door**: tell it
