@@ -6,8 +6,12 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import Groq from "groq-sdk";
 
-export const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
-export const GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"];
+// Verified live against the current model list on 2026-08-22 — the brief's original
+// names (gemini-2.0-flash, llama-3.3-70b-versatile, llama-3.1-8b-instant) have since
+// been retired by their providers, which is exactly the failure mode this fallback
+// chain exists to survive.
+export const GEMINI_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"];
+export const GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
 
 export interface ChatTurn {
   role: "user" | "assistant";
