@@ -4,20 +4,11 @@ import { Check, TriangleAlert, CircleAlert, Star } from "lucide-react";
 import { t, type Lang, type StringKey } from "@/lib/i18n";
 import type { Need } from "@/lib/domain";
 import type { CatalogProduct } from "@/lib/catalog";
+import type { CardData } from "@/lib/types";
 import { buildReasonHtml, buildAssumptionText } from "@/lib/reasons";
 import { Assumptions } from "./Assumptions";
 
-export interface CardData {
-  product: CatalogProduct;
-  emi12: number;
-  emi6: number;
-  paybackMonths: number | null;
-  zone: { days: string; installPartner: boolean; region: string };
-  powerFit: { fit: "ok" | "warn" | "block"; key: string };
-  showRating: boolean;
-  fodderMinutes: number | null;
-  reasonHtml?: string;
-}
+export type { CardData };
 
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 

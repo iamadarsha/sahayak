@@ -21,17 +21,51 @@ interface RecommendResponse {
 let idCounter = 0;
 const nextId = () => `m${++idCounter}`;
 
+interface ChatApiResponse {
+  reply: string | null;
+}
+
 export function Chat({ lang, initialText }: { lang: Lang; initialText: string }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [loading, setLoading] = useState(false);
   const awaitingPincodeRef = useRef(false);
   const pendingTextRef = useRef("");
+  const lastCardsRef = useRef<CardData[]>([]);
+  const llmHistoryRef = useRef<{ role: "user" | "assistant"; content: string }[]>([]);
   const bottomRef = useRef<HTMLDivElement>(null);
   const startedRef = useRef(false);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
+
+  function pushHistory(userText: string, replyText: string) {
+    llmHistoryRef.current.push({ role: "user", content: userText }, { role: "assistant", content: replyText });
+    llmHistoryRef.current = llmHistoryRef.current.slice(-8);
+  }
+
+  /** Grounded prose from the LLM, citing only the shortlisted products — the numbers
+   * on the cards themselves never come from here. Returns null on any failure (no key,
+   * every model down, network error) so the caller can fall back to templated text. */
+  async function fetchGroundedReply(userText: string, cards: CardData[]): Promise<string | null> {
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          userMessage: userText,
+          messages: llmHistoryRef.current,
+          lang,
+          cards,
+        }),
+      });
+      if (!res.ok) return null;
+      const data: ChatApiResponse = await res.json();
+      return data.reply;
+    } catch {
+      return null;
+    }
+  }
 
   async function runTurn(userText: string) {
     setMessages((m) => [...m, { id: nextId(), role: "user", text: userText }]);
@@ -52,27 +86,35 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
       if (data.needsPincode) {
         awaitingPincodeRef.current = true;
         pendingTextRef.current = combinedText;
-        setMessages((m) => [...m, { id: nextId(), role: "assistant", kind: "text", text: t(lang, "askPin") }]);
+        const askText = t(lang, "askPin");
+        setMessages((m) => [...m, { id: nextId(), role: "assistant", kind: "text", text: askText }]);
+        pushHistory(userText, askText);
       } else if (data.cards.length > 0) {
         awaitingPincodeRef.current = false;
         pendingTextRef.current = "";
+        lastCardsRef.current = data.cards;
+
+        const grounded = await fetchGroundedReply(userText, data.cards);
+        const introText = grounded ?? t(lang, "found");
+
         setMessages((m) => [
           ...m,
-          { id: nextId(), role: "assistant", kind: "text", text: t(lang, "found") },
+          { id: nextId(), role: "assistant", kind: "text", text: introText },
           { id: nextId(), role: "assistant", kind: "cards", text: "", cards: data.cards, need: data.need },
         ]);
+        pushHistory(userText, introText);
       } else {
         awaitingPincodeRef.current = false;
         pendingTextRef.current = "";
-        setMessages((m) => [
-          ...m,
-          {
-            id: nextId(),
-            role: "assistant",
-            kind: "text",
-            text: `${t(lang, "noneTitle")} ${t(lang, "none")}`,
-          },
-        ]);
+
+        const fallback = `${t(lang, "noneTitle")} ${t(lang, "none")}`;
+        const replyText =
+          lastCardsRef.current.length > 0
+            ? ((await fetchGroundedReply(userText, lastCardsRef.current)) ?? fallback)
+            : fallback;
+
+        setMessages((m) => [...m, { id: nextId(), role: "assistant", kind: "text", text: replyText }]);
+        pushHistory(userText, replyText);
       }
     } catch {
       setMessages((m) => [
