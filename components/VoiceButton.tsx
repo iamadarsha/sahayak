@@ -4,6 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { Mic, MicOff } from "lucide-react";
 import { SPEECH_LOCALE, t, type Lang } from "@/lib/i18n";
 
+/** Not part of the 43-string i18n set — an accessible name for the icon-only mic
+ * button, kept local so i18n.ts stays verbatim. */
+const MIC_LABEL: Record<Lang, string> = {
+  en: "Voice input",
+  hi: "आवाज़ से बताएं",
+  bn: "ভয়েস দিয়ে বলুন",
+};
+
 interface MinimalSpeechRecognition {
   lang: string;
   interimResults: boolean;
@@ -96,6 +104,7 @@ export function VoiceButton({
       onClick={toggle}
       disabled={disabled}
       title={error ? t(lang, "voiceError") : undefined}
+      aria-label={MIC_LABEL[lang]}
       aria-pressed={listening}
       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md3-full transition-colors disabled:opacity-40 ${
         listening
