@@ -1,0 +1,227 @@
+[
+  {
+    "category": "farm/special-farm-tools",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/garden-hand-tools",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/landscaping/chainsaw",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/landscaping/earth-auger",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/landscaping/lawn-mower",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/landscaping/leaf-blower",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/landscaping/trimmers",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/brush-paddy-crop-cutter/machine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/brush-paddy-crop-cutter/spares",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/sprayers/mist-blower",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/sprayers/power-sprayers",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/sprayers/agriculture",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/sprayers/garden-sprayers",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/sprayers/htp-pump",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/cultivator-tiller-weeder",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/fogging-machine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/solar-products",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/water-pump-machine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/harvester",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "farm/pipes-sprinklers",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "pump/domestic/monoblock",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "pump/domestic/open-well",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "pump/domestic/booster-pump",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "pump/industrial/submersible",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "pump/industrial/dewatering",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "pump/motors-engines/motor",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "pump/motors-engines/engine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/dairy/milking-machine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/dairy/chaff-cutter",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/dairy/others",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/grinder-milling",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/cutting-machine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/dehusking-peeling",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/juicer-machine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/packaging/foot-sealer",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/packaging/band-sealer",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "food-processing/packaging/vacuum-sealer",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "workshop/power-tool/drills",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "workshop/power-tool/cutter",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "workshop/power-tool/grinders",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "workshop/power-tool/cordless",
+    "urls": 12,
+    "parsed": 11
+  },
+  {
+    "category": "workshop/welding/welding-machine",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "workshop/compressor/air-compressor",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "workshop/construction/generator",
+    "urls": 12,
+    "parsed": 12
+  },
+  {
+    "category": "workshop/cleaning/polishing-machine",
+    "urls": 12,
+    "parsed": 12
+  }
+]
