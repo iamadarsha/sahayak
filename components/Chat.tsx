@@ -130,7 +130,12 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
           // An LLM asked to shorten that text reliably compresses the hedge away and
           // turns it into a confident claim — so unverified answers skip rephrasing
           // entirely and always render exactly as authored.
-          const grounded = data.routed.verified ? await fetchGroundedReply(userText, [], kbText) : null;
+          // Hindi/Bengali also skip rephrasing: observed during audit, the model can
+          // splice a stray English connective into an otherwise Devanagari/Bengali
+          // sentence ("...लागू होती है—not टूट-फूट..."). The source strings are
+          // hand-written and clean, so hi/bn always render verbatim.
+          const grounded =
+            data.routed.verified && lang === "en" ? await fetchGroundedReply(userText, [], kbText) : null;
           const finalText = grounded ?? kbText;
           setMessages((m) => [
             ...m,

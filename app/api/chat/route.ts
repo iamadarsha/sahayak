@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { generateGrounded, type ChatTurn } from "@/lib/llm";
 import { buildGroundingBlock, buildSystemInstruction, buildKbSystemInstruction } from "@/lib/prompt";
-import { catalogueLookup } from "@/lib/kb";
-import { getProducts } from "@/lib/catalog";
 import type { Lang } from "@/lib/i18n";
 import type { CardData } from "@/lib/types";
 
@@ -51,9 +49,11 @@ export async function POST(req: Request) {
   let systemInstruction: string;
   if (typeof kbContext === "string") {
     // Knowledge-base rephrase — the model may only reword this text, never add a fact.
-    const catalogueRows = catalogueLookup(userMessage, getProducts(), safeLang);
-    const contextBlock = catalogueRows ? `${kbContext}\n\n${catalogueRows}` : kbContext;
-    systemInstruction = buildKbSystemInstruction(safeLang, contextBlock);
+    // No catalogue-row augmentation here: audited and found to attach irrelevant
+    // products (a generic word like "products" matches a category slug like
+    // "solar-products" as a substring) on top of an already-correct, curated KB
+    // answer. The KB entry's own text is complete; nothing needs adding.
+    systemInstruction = buildKbSystemInstruction(safeLang, kbContext);
   } else {
     const groundingBlock = buildGroundingBlock(cards);
     systemInstruction = buildSystemInstruction(safeLang, groundingBlock);
