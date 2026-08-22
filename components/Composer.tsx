@@ -53,7 +53,7 @@ export function Composer({
           }}
           placeholder={t(lang, "placeholder")}
           disabled={disabled}
-          className="min-w-0 flex-1 rounded-pill bg-fill px-3 text-body text-label outline-none placeholder:text-label-tertiary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
+          className="tactile-well min-w-0 flex-1 rounded-pill bg-fill px-3 text-body text-label outline-none placeholder:text-label-tertiary focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
           style={{ height: 44 }}
         />
         <button
@@ -61,7 +61,7 @@ export function Composer({
           onClick={submit}
           disabled={disabled || !value.trim()}
           aria-label="Send"
-          className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="press tactile-fill flex h-11 w-11 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <ArrowUp size={20} strokeWidth={1.75} />
         </button>

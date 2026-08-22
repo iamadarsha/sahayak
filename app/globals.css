@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   /* colour roles */
   --color-accent: var(--accent);
@@ -75,27 +73,6 @@
   --fill: rgba(120,120,128,0.12);
 }
 
-.dark {
-  --accent: #4C9AF5;
-  --accent-pressed: #7FB6F8;
-  --accent-container: #10233B;
-  --on-accent: #04213F;
-  --assured: #3BC98C;
-  --assured-container: #0C2A1F;
-  --caution: #E0A32E;
-  --caution-container: #2E2410;
-  --critical: #FF8A80;
-  --label: #FFFFFF;
-  --label-secondary: rgba(235,235,245,0.60);
-  --label-tertiary: rgba(235,235,245,0.30);
-  --background: #000000;
-  --background-secondary: #1C1C1E;
-  --surface: #1C1C1E;
-  --surface-elevated: #2C2C2E;
-  --separator: rgba(84,84,88,0.65);
-  --fill: rgba(120,120,128,0.24);
-}
-
 @layer base {
   body { background: var(--background); color: var(--label); font-family: var(--font-sans); }
   html[lang="hi"] body { font-family: var(--font-deva); }
@@ -154,4 +131,32 @@
 .animate-mic-pulse {
   animation: mic-pulse 1.1s cubic-bezier(0.32, 0.72, 0, 1) infinite;
   transform-origin: center;
+}
+
+/* Subtle tactile depth — a soft top highlight and a hint of inset shading, so filled
+   controls read as slightly raised and pressable rather than perfectly flat. Modern
+   iOS "depth", not a retro skeuomorphic texture: no gloss, no gradients on colour. */
+.tactile-fill {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+.tactile-fill:active {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* Recessed — text fields and the segmented-control track. */
+.tactile-well {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Raised — cards sit a hair off the page. */
+.tactile-card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 4px 10px -6px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }

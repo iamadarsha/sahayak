@@ -60,7 +60,7 @@ export function MachineCard({
   const FlagIcon = flag.Icon;
 
   return (
-    <div className="w-full overflow-hidden rounded-card border border-separator bg-surface dark:border-transparent">
+    <div className="tactile-card w-full overflow-hidden rounded-card border border-separator bg-surface">
       <div className="flex flex-col gap-1.5 p-4">
         <span className="text-caption2 font-semibold uppercase tracking-wide text-accent">{label}</span>
         <h3 className="line-clamp-3 text-title3 font-semibold leading-tight text-label">{p.name}</h3>
@@ -147,7 +147,7 @@ export function MachineCard({
           href={productHref(p)}
           target="_blank"
           rel="noopener noreferrer"
-          className="press flex h-11 items-center justify-center rounded-button bg-accent text-headline font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="press tactile-fill flex h-11 items-center justify-center rounded-button bg-accent text-headline font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           {t(lang, "viewProduct")}
         </a>

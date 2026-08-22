@@ -110,7 +110,7 @@ export function VoiceButton({
 
   const restClasses =
     variant === "filled"
-      ? "bg-accent text-on-accent"
+      ? "tactile-fill bg-accent text-on-accent"
       : "border border-accent text-accent";
 
   return (
@@ -123,7 +123,7 @@ export function VoiceButton({
       aria-label={MIC_LABEL[lang]}
       aria-pressed={listening}
       className={`press flex shrink-0 items-center justify-center rounded-pill transition-colors disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-        listening ? "bg-critical text-white animate-mic-pulse" : restClasses
+        listening ? "tactile-fill bg-critical text-white animate-mic-pulse" : restClasses
       }`}
     >
       <Mic size={iconSize} strokeWidth={1.75} />
