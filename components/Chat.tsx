@@ -3,19 +3,40 @@
 import { useEffect, useRef, useState } from "react";
 import { t, type Lang } from "@/lib/i18n";
 import type { Need } from "@/lib/domain";
+import { ENTRIES, type FollowUp } from "@/lib/kb";
+import { UNKNOWN_IN_DOMAIN } from "@/lib/scope";
 import { Composer } from "./Composer";
 import { MachineCard, type CardData } from "./MachineCard";
+import { KbAnswer } from "./KbAnswer";
 
 type Msg =
   | { id: string; role: "user"; text: string }
   | { id: string; role: "assistant"; kind: "text"; text: string }
-  | { id: string; role: "assistant"; kind: "cards"; text: string; cards: CardData[]; need: Need };
+  | { id: string; role: "assistant"; kind: "cards"; text: string; cards: CardData[]; need: Need }
+  | {
+      id: string;
+      role: "assistant";
+      kind: "kb";
+      text: string;
+      category: string;
+      verified: boolean;
+      followUps: FollowUp[];
+    };
+
+interface RoutedResult {
+  kind: "scope" | "kb" | "catalogue" | "unknown";
+  text?: string;
+  category?: string;
+  verified?: boolean;
+  followUps?: FollowUp[];
+}
 
 interface RecommendResponse {
   need: Need;
   lang: Lang;
   cards: CardData[];
   needsPincode?: boolean;
+  routed?: RoutedResult;
 }
 
 let idCounter = 0;
@@ -25,6 +46,8 @@ interface ChatApiResponse {
   reply: string | null;
 }
 
+const TALK_TO_PERSON_ENTRY = ENTRIES.find((e) => e.id === "meta-05");
+
 export function Chat({ lang, initialText }: { lang: Lang; initialText: string }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [loading, setLoading] = useState(false);
@@ -32,6 +55,7 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
   const pendingTextRef = useRef("");
   const lastCardsRef = useRef<CardData[]>([]);
   const llmHistoryRef = useRef<{ role: "user" | "assistant"; content: string }[]>([]);
+  const consecutiveUnmatchedRef = useRef(0);
   const bottomRef = useRef<HTMLDivElement>(null);
   const startedRef = useRef(false);
 
@@ -44,10 +68,15 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
     llmHistoryRef.current = llmHistoryRef.current.slice(-8);
   }
 
-  /** Grounded prose from the LLM, citing only the shortlisted products — the numbers
-   * on the cards themselves never come from here. Returns null on any failure (no key,
-   * every model down, network error) so the caller can fall back to templated text. */
-  async function fetchGroundedReply(userText: string, cards: CardData[]): Promise<string | null> {
+  /** Grounded prose from the LLM. For machine-need cards it's cited to the shortlist;
+   * for a KB answer it may only reword `kbContext`, never add a fact. Returns null on
+   * any failure (no key, every model down, network error) so the caller falls back to
+   * templated or verbatim KB text. */
+  async function fetchGroundedReply(
+    userText: string,
+    cards: CardData[],
+    kbContext?: string,
+  ): Promise<string | null> {
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -57,6 +86,7 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
           messages: llmHistoryRef.current,
           lang,
           cards,
+          ...(kbContext ? { kbContext } : {}),
         }),
       });
       if (!res.ok) return null;
@@ -83,7 +113,48 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
       });
       const data: RecommendResponse = await res.json();
 
-      if (data.needsPincode) {
+      if (data.routed) {
+        awaitingPincodeRef.current = false;
+        pendingTextRef.current = "";
+
+        if (data.routed.kind === "scope") {
+          consecutiveUnmatchedRef.current = 0;
+          const text = data.routed.text ?? "";
+          setMessages((m) => [...m, { id: nextId(), role: "assistant", kind: "text", text }]);
+          pushHistory(userText, text);
+        } else if (data.routed.kind === "kb") {
+          consecutiveUnmatchedRef.current = 0;
+          const kbText = data.routed.text ?? "";
+          const grounded = await fetchGroundedReply(userText, [], kbText);
+          const finalText = grounded ?? kbText;
+          setMessages((m) => [
+            ...m,
+            {
+              id: nextId(),
+              role: "assistant",
+              kind: "kb",
+              text: finalText,
+              category: data.routed?.category ?? "",
+              verified: data.routed?.verified ?? false,
+              followUps: data.routed?.followUps ?? [],
+            },
+          ]);
+          pushHistory(userText, finalText);
+        } else if (data.routed.kind === "catalogue") {
+          consecutiveUnmatchedRef.current = 0;
+          const text = data.routed.text ?? "";
+          setMessages((m) => [...m, { id: nextId(), role: "assistant", kind: "text", text }]);
+          pushHistory(userText, text);
+        } else {
+          consecutiveUnmatchedRef.current += 1;
+          const text =
+            consecutiveUnmatchedRef.current >= 2
+              ? UNKNOWN_IN_DOMAIN.escalate[lang]
+              : UNKNOWN_IN_DOMAIN.first[lang];
+          setMessages((m) => [...m, { id: nextId(), role: "assistant", kind: "text", text }]);
+          pushHistory(userText, text);
+        }
+      } else if (data.needsPincode) {
         awaitingPincodeRef.current = true;
         pendingTextRef.current = combinedText;
         const askText = t(lang, "askPin");
@@ -93,6 +164,7 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
         awaitingPincodeRef.current = false;
         pendingTextRef.current = "";
         lastCardsRef.current = data.cards;
+        consecutiveUnmatchedRef.current = 0;
 
         const grounded = await fetchGroundedReply(userText, data.cards);
         const introText = grounded ?? t(lang, "found");
@@ -145,6 +217,11 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
     ]);
   }
 
+  function handleTalkToPerson() {
+    if (!TALK_TO_PERSON_ENTRY) return;
+    void runTurn(TALK_TO_PERSON_ENTRY.q[lang][0]);
+  }
+
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
@@ -171,6 +248,20 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
                 >
                   {msg.text}
                 </div>
+              </div>
+            );
+          }
+          if (msg.kind === "kb") {
+            return (
+              <div key={msg.id} className="flex justify-start">
+                <KbAnswer
+                  text={msg.text}
+                  category={msg.category}
+                  verified={msg.verified}
+                  followUps={msg.followUps}
+                  lang={lang}
+                  onFollowUp={(label) => void runTurn(label)}
+                />
               </div>
             );
           }
@@ -210,6 +301,7 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
         onSubmit={(text) => void runTurn(text)}
         disabled={loading}
         chips={messages.length <= 1 ? (t(lang, "chips") as string[]) : undefined}
+        onTalkToPerson={handleTalkToPerson}
       />
     </div>
   );

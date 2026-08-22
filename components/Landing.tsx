@@ -2,10 +2,12 @@
 
 import { Leaf, Zap, Wrench, ChevronRight } from "lucide-react";
 import { t, type Lang } from "@/lib/i18n";
+import { ENTRIES } from "@/lib/kb";
 import { Composer } from "./Composer";
 import { VoiceButton } from "./VoiceButton";
 
 const CHIP_ICONS = [Leaf, Zap, Wrench, Wrench];
+const TALK_TO_PERSON_ENTRY = ENTRIES.find((e) => e.id === "meta-05");
 
 export function Landing({ lang, onChip }: { lang: Lang; onChip: (text: string) => void }) {
   const chips = t(lang, "chips") as string[];
@@ -48,7 +50,13 @@ export function Landing({ lang, onChip }: { lang: Lang; onChip: (text: string) =
 
         <p className="text-center text-footnote text-label-secondary">{t(lang, "noAccountNeeded")}</p>
       </div>
-      <Composer lang={lang} onSubmit={onChip} />
+      <Composer
+        lang={lang}
+        onSubmit={onChip}
+        onTalkToPerson={
+          TALK_TO_PERSON_ENTRY ? () => onChip(TALK_TO_PERSON_ENTRY.q[lang][0]) : undefined
+        }
+      />
     </div>
   );
 }
