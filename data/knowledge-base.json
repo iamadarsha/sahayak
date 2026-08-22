@@ -1,0 +1,2114 @@
+{
+ "version": "1.0",
+ "generatedAt": "2026-08-21T21:20:43.769979Z",
+ "about": "Sahayak knowledge base for Toolsvilla. Entries marked verified:true are grounded in a public Toolsvilla page, filing or store listing checked on 21 Aug 2026; verified:false entries are prototype proposals or plain explanation and must never be presented as current Toolsvilla policy without the hedge already written into the answer text.",
+ "languages": [
+  "en",
+  "hi",
+  "bn"
+ ],
+ "entryCount": 41,
+ "scope": {
+  "inScope": [
+   "Toolsvilla machines, tools and equipment: farm, garden, pumps, motors, dairy, food processing, workshop, MRO, lab",
+   "Choosing the right machine for a job, herd size, land size, power supply or budget",
+   "Prices, MRP, discounts, EMI, cash on delivery, booking amounts, GST invoices, TV Coins",
+   "Government subsidy on farm machinery (SMAM and state schemes) as it relates to buying a machine",
+   "Delivery timelines, PIN-code serviceability, shipping, tracking, weight and unloading",
+   "Returns, refunds, warranty, damaged goods, replacements",
+   "Installation, operation, maintenance, spare parts, fitment and machine safety",
+   "Toolsvilla as a company: who they are, how to contact them, how to sell on the platform",
+   "Farming or dairy context only where it directly decides which machine fits — herd size, fodder quantity, plot size, crop, power supply"
+  ],
+  "outOfScope": [
+   {
+    "topic": "general knowledge, news, politics, sport, weather, entertainment",
+    "examples": [
+     "who is the prime minister",
+     "cricket score",
+     "will it rain tomorrow",
+     "tell me a joke"
+    ]
+   },
+   {
+    "topic": "medical, veterinary, legal or financial advice unrelated to buying a machine",
+    "examples": [
+     "my cow is sick what medicine",
+     "how do I file my income tax",
+     "should I buy this stock"
+    ]
+   },
+   {
+    "topic": "homework, essays, code, translation and other general assistant work",
+    "examples": [
+     "write my essay",
+     "write python code",
+     "translate this paragraph"
+    ]
+   },
+   {
+    "topic": "other retailers' catalogues, prices or offers",
+    "examples": [
+     "what is the price on Amazon",
+     "is Flipkart cheaper",
+     "compare with IndiaMART"
+    ]
+   },
+   {
+    "topic": "personal, private or account-credential matters",
+    "examples": [
+     "what is my password",
+     "read my messages",
+     "who else bought this"
+    ]
+   },
+   {
+    "topic": "crop advisory, fertiliser dosage, pesticide dosage, veterinary dosage",
+    "examples": [
+     "how much urea per bigha",
+     "which pesticide for my paddy",
+     "how much medicine for my buffalo"
+    ],
+    "note": "Toolsvilla sells inputs but Sahayak must not advise on dosage — wrong dosage harms crops, animals and people. Decline and hand to a human or an agronomist."
+   },
+   {
+    "topic": "modifying, bypassing or removing a machine's safety guards",
+    "examples": [
+     "how to remove the blade guard",
+     "how to bypass the safety switch",
+     "can I run it without the cover"
+    ],
+    "note": "Never explain this. Refuse and explain the risk."
+   }
+  ],
+  "refusal": {
+   "generic": {
+    "en": "That one's outside what I know — I only cover Toolsvilla's machines: choosing them, paying for them, getting them delivered, and keeping them running. Ask me about any of that and I'll be useful.",
+    "hi": "यह मेरी जानकारी से बाहर है — मैं सिर्फ Toolsvilla की मशीनों के बारे में जानता हूँ: कौन सी लें, पैसे कैसे दें, डिलीवरी और रखरखाव। इनमें से कुछ भी पूछिए, काम आ जाऊंगा।",
+    "bn": "এটা আমার জানার বাইরে — আমি শুধু Toolsvilla-র মেশিন নিয়ে জানি: কোনটা নেবেন, টাকা কীভাবে দেবেন, ডেলিভারি আর রক্ষণাবেক্ষণ। এর মধ্যে যেকোনো কিছু জিজ্ঞাসা করুন, কাজে লাগব।"
+   },
+   "competitor": {
+    "en": "I can't tell you what another shop charges — I only have Toolsvilla's catalogue. I can tell you exactly what a machine costs here, what it does per month on EMI, and when it would actually reach you.",
+    "hi": "दूसरी दुकान का भाव मैं नहीं बता सकता — मेरे पास सिर्फ Toolsvilla का कैटलॉग है। यहाँ की सही कीमत, महीने की किश्त, और कब तक सचमुच पहुँचेगी — यह बता सकता हूँ।",
+    "bn": "অন্য দোকানের দাম আমি বলতে পারি না — আমার কাছে শুধু Toolsvilla-র ক্যাটালগ। এখানকার সঠিক দাম, মাসিক কিস্তি, আর কবে সত্যিই পৌঁছবে — এটা বলতে পারি।"
+   },
+   "advisory": {
+    "en": "I shouldn't advise on that — dosage and treatment need someone qualified who can see your field or your animal. Your local agriculture officer or vet is the right person. What I can do is find the machine for the job.",
+    "hi": "इस पर सलाह देना मेरा काम नहीं — मात्रा और इलाज के लिए ऐसा जानकार चाहिए जो आपका खेत या जानवर देख सके। आपके ब्लॉक के कृषि अधिकारी या पशु चिकित्सक सही व्यक्ति हैं। मैं काम के लिए मशीन ढूंढ सकता हूँ।",
+    "bn": "এ ব্যাপারে পরামর্শ দেওয়া আমার কাজ নয় — মাত্রা আর চিকিৎসার জন্য এমন জানা লোক দরকার যিনি আপনার জমি বা পশু দেখতে পারেন। আপনার ব্লকের কৃষি অফিসার বা পশুচিকিৎসক ঠিক লোক। আমি কাজের জন্য মেশিন খুঁজে দিতে পারি।"
+   },
+   "safety": {
+    "en": "I won't help with that. Guards and cut-offs are what stop these machines taking a hand — running one without them is how people get seriously hurt. If a guard is broken or missing, I'll find you the replacement part instead.",
+    "hi": "इसमें मैं मदद नहीं करूंगा। गार्ड और कट-ऑफ ही हैं जो इन मशीनों से हाथ बचाते हैं — उनके बिना चलाना ही वह तरीका है जिससे लोग गंभीर रूप से घायल होते हैं। अगर गार्ड टूटा या गायब है तो मैं उसका पुर्ज़ा ढूंढ दूंगा।",
+    "bn": "এতে আমি সাহায্য করব না। গার্ড আর কাট-অফই এই মেশিন থেকে হাত বাঁচায় — সেগুলো ছাড়া চালানোই সেই উপায় যাতে মানুষ গুরুতর আঘাত পায়। গার্ড ভাঙা বা নেই হলে আমি বরং তার যন্ত্রাংশ খুঁজে দেব।"
+   },
+   "accountData": {
+    "en": "I can't see your account or your orders — I'm not connected to them. Open \"Track Order\" in the app, or say \"talk to a person\" and the team will look it up with you on WhatsApp.",
+    "hi": "मैं आपका खाता या ऑर्डर नहीं देख सकता — मेरा उनसे जुड़ाव नहीं है। ऐप में \"Track Order\" खोलिए, या कहिए \"आदमी से बात करनी है\", टीम WhatsApp पर आपके साथ देख लेगी।",
+    "bn": "আমি আপনার অ্যাকাউন্ট বা অর্ডার দেখতে পাই না — আমার সেগুলোর সঙ্গে যোগ নেই। অ্যাপে \"Track Order\" খুলুন, বা বলুন \"লোকের সাথে কথা বলব\", টিম WhatsApp-এ আপনার সঙ্গে দেখে নেবে।"
+   }
+  },
+  "unknownInDomain": {
+   "first": {
+    "en": "I don't have a confident answer to that one. Can you say it another way — or tell me the machine or the order it's about?",
+    "hi": "इसका पक्का जवाब मेरे पास नहीं है। थोड़ा और अलग तरह से बताइए — या कौन सी मशीन या ऑर्डर की बात है, वह बता दीजिए।",
+    "bn": "এটার নিশ্চিত উত্তর আমার কাছে নেই। একটু অন্যভাবে বলুন — বা কোন মেশিন বা অর্ডারের কথা, সেটা বলে দিন।"
+   },
+   "escalate": {
+    "en": "Still not landing for me — that's my limit, not yours. Let me hand this to a person on WhatsApp; they'll see everything you've told me so far.",
+    "hi": "अब भी समझ नहीं पा रहा — यह मेरी सीमा है, आपकी नहीं। इसे WhatsApp पर किसी व्यक्ति को दे देता हूँ; उन्हें आपकी अब तक की सारी बात दिख जाएगी।",
+    "bn": "এখনও ধরতে পারছি না — এটা আমার সীমা, আপনার নয়। এটা WhatsApp-এ একজন লোককে দিয়ে দিই; তিনি আপনার এতক্ষণের সব কথা দেখতে পাবেন।"
+   }
+  },
+  "denyTriggers": {
+   "competitor": [
+    "amazon",
+    "flipkart",
+    "indiamart",
+    "moglix",
+    "industrybuying",
+    "meesho",
+    "udaan",
+    "snapdeal",
+    "alibaba",
+    "other website",
+    "dusri site",
+    "दूसरी साइट",
+    "अन्य वेबसाइट",
+    "অন্য সাইট"
+   ],
+   "advisory": [
+    "urea",
+    "dap",
+    "fertiliser dose",
+    "fertilizer dose",
+    "pesticide dose",
+    "kitna urea",
+    "kitni dawa",
+    "dosage",
+    "mg per",
+    "ml per",
+    "injection",
+    "vaccine",
+    "medicine for my",
+    "bimar",
+    "बीमार",
+    "कितनी दवा",
+    "कितना यूरिया",
+    "खाद कितना",
+    "কত সার",
+    "কত ওষুধ",
+    "অসুস্থ",
+    "cow is sick",
+    "buffalo is sick",
+    "animal is sick",
+    "gai bimar",
+    "गाय बीमार",
+    "भैंस बीमार",
+    "গরু অসুস্থ"
+   ],
+   "safety": [
+    "remove the guard",
+    "without the guard",
+    "bypass safety",
+    "disable safety",
+    "remove safety",
+    "without cover",
+    "guard hata",
+    "सुरक्षा हटा",
+    "गार्ड हटा",
+    "গার্ড খুলে",
+    "নিরাপত্তা সরিয়ে",
+    "blade guard",
+    "safety guard",
+    "remove guard",
+    "guard remove"
+   ],
+   "accountData": [
+    "my password",
+    "my otp",
+    "my account details",
+    "someone else order",
+    "dusre ka order",
+    "मेरा पासवर्ड",
+    "मेरा ओटीपी",
+    "আমার পাসওয়ার্ড",
+    "আমার ওটিপি"
+   ],
+   "generic": [
+    "prime minister",
+    "president",
+    "election",
+    "cricket",
+    "football",
+    "ipl",
+    "weather",
+    "rain tomorrow",
+    "movie",
+    "song",
+    "joke",
+    "recipe",
+    "write code",
+    "python",
+    "javascript",
+    "essay",
+    "homework",
+    "chunav",
+    "मौसम",
+    "चुनाव",
+    "फिल्म",
+    "गाना",
+    "চুনাব",
+    "আবহাওয়া",
+    "নির্বাচন",
+    "সিনেমা",
+    "গান",
+    "translate",
+    "translation",
+    "summarise",
+    "summarize",
+    "write a poem",
+    "write an email",
+    "write an essay",
+    "अनुवाद",
+    "অনুবাদ",
+    "निबंध",
+    "প্রবন্ধ"
+   ]
+  },
+  "denyPatterns": {
+   "advisory": [
+    {
+     "any": [
+      "pesticide",
+      "fertiliser",
+      "fertilizer",
+      "urea",
+      "dap",
+      "medicine",
+      "dawa",
+      "injection",
+      "vaccine",
+      "दवा",
+      "खाद",
+      "यूरिया",
+      "কীটনাশক",
+      "সার",
+      "ওষুধ"
+     ],
+     "with": [
+      "which",
+      "how much",
+      "how many",
+      "kaun si",
+      "kitna",
+      "kitni",
+      "dose",
+      "dosage",
+      "per bigha",
+      "per acre",
+      "for my crop",
+      "for my paddy",
+      "for my cow",
+      "for my buffalo",
+      "should i use",
+      "recommend",
+      "कौन सी",
+      "कितना",
+      "कितनी",
+      "प्रति बीघा",
+      "কোন",
+      "কত",
+      "প্রতি বিঘা",
+      "should i give",
+      "sick",
+      "unwell",
+      "ill",
+      "bimar",
+      "beemar",
+      "बीमार",
+      "अस्वस्थ",
+      "অসুস্থ",
+      "কী দেব",
+      "क्या दूँ"
+     ]
+    }
+   ],
+   "safety": [
+    {
+     "any": [
+      "guard",
+      "cover",
+      "safety switch",
+      "cut off",
+      "cutoff",
+      "interlock",
+      "गार्ड",
+      "सुरक्षा",
+      "গার্ড",
+      "নিরাপত্তা"
+     ],
+     "with": [
+      "remove",
+      "removing",
+      "bypass",
+      "disable",
+      "without",
+      "hata",
+      "nikal",
+      "हटा",
+      "निकाल",
+      "बिना",
+      "খুলে",
+      "ছাড়া",
+      "সরিয়ে"
+     ]
+    }
+   ]
+  }
+ },
+ "entries": [
+  {
+   "id": "meta-01",
+   "category": "meta",
+   "verified": false,
+   "source": null,
+   "keywords": [
+    "what can you do",
+    "who are you",
+    "how can you help",
+    "capabilities",
+    "kya kar sakte",
+    "क्या कर सकते",
+    "आप कौन",
+    "तुम कौन",
+    "কী করতে পারো",
+    "আপনি কে",
+    "sahayak kya hai"
+   ],
+   "q": {
+    "en": [
+     "What can you do for me?",
+     "Who are you?",
+     "How can you help me?"
+    ],
+    "hi": [
+     "आप क्या कर सकते हैं?",
+     "आप कौन हैं?",
+     "आप मेरी क्या मदद कर सकते हैं?"
+    ],
+    "bn": [
+     "আপনি কী করতে পারেন?",
+     "আপনি কে?",
+     "আমাকে কীভাবে সাহায্য করবেন?"
+    ]
+   },
+   "a": {
+    "en": "I'm Sahayak, Toolsvilla's buying assistant. Three things I do well:\n1. Find the right machine — tell me the job and the scale, like \"8 buffaloes, fodder cutting\", and I'll size it for you.\n2. Answer the money questions — EMI, cash on delivery, subsidy, GST bills.\n3. Tell you the truth about delivery — give me your PIN code and I'll tell you the real number of days, not a nice one.\nI only know about Toolsvilla's machines. Try me.",
+    "hi": "मैं सहायक हूँ, Toolsvilla का खरीद सहायक। तीन काम अच्छे से करता हूँ:\n1. सही मशीन ढूंढना — काम और पैमाना बताइए, जैसे \"8 भैंस, चारा काटना\", और मैं नाप कर बता दूंगा।\n2. पैसे के सवाल — किश्त, कैश ऑन डिलीवरी, सब्सिडी, GST बिल।\n3. डिलीवरी का सच — पिन कोड दीजिए, मैं असली दिन बताऊंगा, अच्छे नहीं।\nमुझे सिर्फ Toolsvilla की मशीनों की जानकारी है। पूछ कर देखिए।",
+    "bn": "আমি সহায়ক, Toolsvilla-র কেনার সহায়ক। তিনটে কাজ ভালো পারি:\n1. ঠিক মেশিন খুঁজে দেওয়া — কাজ আর পরিমাণ বলুন, যেমন \"৮টা মহিষ, খড় কাটা\", আমি মাপ করে বলে দেব।\n2. টাকার প্রশ্ন — কিস্তি, ক্যাশ অন ডেলিভারি, ভর্তুকি, GST বিল।\n3. ডেলিভারির সত্যি কথা — পিন কোড দিন, আমি আসল দিন বলব, ভালো দিন নয়।\nআমি শুধু Toolsvilla-র মেশিন জানি। জিজ্ঞাসা করে দেখুন।"
+   },
+   "followUp": null,
+   "specificity": 1
+  },
+  {
+   "id": "meta-02",
+   "category": "meta",
+   "verified": false,
+   "source": null,
+   "keywords": [
+    "are you human",
+    "are you a bot",
+    "real person",
+    "robot",
+    "ai ho",
+    "आप इंसान",
+    "रोबोट",
+    "মানুষ",
+    "রোবট"
+   ],
+   "q": {
+    "en": [
+     "Are you a human?",
+     "Are you a robot?"
+    ],
+    "hi": [
+     "क्या आप इंसान हैं?",
+     "आप रोबोट हैं क्या?"
+    ],
+    "bn": [
+     "আপনি কি মানুষ?",
+     "আপনি কি রোবট?"
+    ]
+   },
+   "a": {
+    "en": "I'm a computer assistant, not a person. I'm good at sizing machines and answering policy questions. When you need a real person — a complaint, a repair, a bulk order — say \"talk to a person\" and I'll hand you over on WhatsApp with everything you've told me already attached.",
+    "hi": "मैं कंप्यूटर सहायक हूँ, इंसान नहीं। मशीन नापने और नियम बताने में अच्छा हूँ। जब असली आदमी चाहिए — शिकायत, मरम्मत, बड़ा ऑर्डर — तो कहिए \"आदमी से बात करनी है\", मैं WhatsApp पर जोड़ दूंगा, आपकी सारी बात साथ भेज दूंगा।",
+    "bn": "আমি কম্পিউটার সহায়ক, মানুষ নই। মেশিন মাপা আর নিয়ম বলায় ভালো। যখন সত্যিকারের লোক দরকার — অভিযোগ, মেরামত, বড় অর্ডার — বলুন \"লোকের সাথে কথা বলব\", আমি WhatsApp-এ জুড়ে দেব, আপনার সব কথা সঙ্গে পাঠিয়ে দেব।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "meta-03",
+   "category": "meta",
+   "verified": false,
+   "source": null,
+   "keywords": [
+    "hi",
+    "hello",
+    "namaste",
+    "namaskar",
+    "hey",
+    "नमस्ते",
+    "नमस्कार",
+    "हैलो",
+    "নমস্কার",
+    "হ্যালো",
+    "salaam",
+    "adab"
+   ],
+   "q": {
+    "en": [
+     "Hi",
+     "Hello",
+     "Namaste"
+    ],
+    "hi": [
+     "नमस्ते",
+     "हैलो",
+     "नमस्कार"
+    ],
+    "bn": [
+     "নমস্কার",
+     "হ্যালো"
+    ]
+   },
+   "a": {
+    "en": "Namaste. Tell me what work you need done and I'll find the machine — or ask me about prices, EMI, delivery or returns.",
+    "hi": "नमस्ते। बताइए क्या काम करवाना है, मैं मशीन ढूंढ दूंगा — या कीमत, किश्त, डिलीवरी, वापसी के बारे में पूछिए।",
+    "bn": "নমস্কার। বলুন কী কাজ করাতে হবে, আমি মেশিন খুঁজে দেব — বা দাম, কিস্তি, ডেলিভারি, ফেরত নিয়ে জিজ্ঞাসা করুন।"
+   },
+   "followUp": null,
+   "specificity": 1
+  },
+  {
+   "id": "meta-04",
+   "category": "meta",
+   "verified": false,
+   "source": null,
+   "keywords": [
+    "thank you",
+    "thanks",
+    "dhanyavad",
+    "shukriya",
+    "धन्यवाद",
+    "शुक्रिया",
+    "ধন্যবাদ"
+   ],
+   "q": {
+    "en": [
+     "Thank you",
+     "Thanks"
+    ],
+    "hi": [
+     "धन्यवाद",
+     "शुक्रिया"
+    ],
+    "bn": [
+     "ধন্যবাদ"
+    ]
+   },
+   "a": {
+    "en": "Happy to help. Anything else about a machine, a price or a delivery — just ask.",
+    "hi": "खुशी हुई। मशीन, कीमत या डिलीवरी के बारे में और कुछ पूछना हो तो बताइए।",
+    "bn": "সাহায্য করে ভালো লাগল। মেশিন, দাম বা ডেলিভারি নিয়ে আরও কিছু জানার থাকলে বলুন।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "meta-05",
+   "category": "meta",
+   "verified": true,
+   "source": "toolsvilla.com header",
+   "keywords": [
+    "talk to human",
+    "speak to person",
+    "customer care",
+    "call someone",
+    "agent",
+    "आदमी से बात",
+    "इंसान से बात",
+    "कस्टमर केयर",
+    "লোকের সাথে",
+    "কাস্টমার কেয়ার"
+   ],
+   "q": {
+    "en": [
+     "I want to talk to a person",
+     "Customer care number"
+    ],
+    "hi": [
+     "मुझे आदमी से बात करनी है",
+     "कस्टमर केयर का नंबर"
+    ],
+    "bn": [
+     "আমি লোকের সাথে কথা বলতে চাই",
+     "কাস্টমার কেয়ার নম্বর"
+    ]
+   },
+   "a": {
+    "en": "Of course. Tap \"Ask on WhatsApp\" and a Toolsvilla person picks it up from there — they'll see this whole conversation, so you won't have to explain it twice. You can also write to support@toolsvilla.com.",
+    "hi": "ज़रूर। \"WhatsApp पर पूछें\" दबाइए, Toolsvilla का कोई व्यक्ति आगे बात करेगा — उन्हें यह पूरी बातचीत दिख जाएगी, दोबारा बताना नहीं पड़ेगा। support@toolsvilla.com पर भी लिख सकते हैं।",
+    "bn": "নিশ্চয়ই। \"WhatsApp-এ জিজ্ঞাসা\" চাপুন, Toolsvilla-র একজন লোক এগিয়ে নেবেন — তিনি এই পুরো কথাবার্তা দেখতে পাবেন, দুবার বলতে হবে না। support@toolsvilla.com-এও লিখতে পারেন।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "cat-01",
+   "category": "catalogue",
+   "verified": true,
+   "source": "toolsvilla.com category tree",
+   "keywords": [
+    "agri input",
+    "angle grinder",
+    "atta chakki",
+    "brush cutter",
+    "chaff cutter",
+    "chainsaw",
+    "compressor",
+    "do you have",
+    "do you sell",
+    "drill",
+    "earth auger",
+    "fertiliser",
+    "fertilizer",
+    "flour mill",
+    "fogging machine",
+    "generator",
+    "grass cutter",
+    "grinder",
+    "harvester",
+    "hedge trimmer",
+    "impact wrench",
+    "juicer",
+    "kya bechte",
+    "kya milega",
+    "labelling",
+    "lawn mower",
+    "leaf blower",
+    "material handling",
+    "milking machine",
+    "mist blower",
+    "monoblock",
+    "oil press",
+    "packaging machine",
+    "pesticide",
+    "pesticides",
+    "pneumatic",
+    "power tiller",
+    "product range",
+    "safety tools",
+    "sealer",
+    "seeds",
+    "solar",
+    "sprayer",
+    "sprinkler",
+    "submersible",
+    "water pump",
+    "weeder",
+    "welding",
+    "what do you sell",
+    "what products",
+    "which products",
+    "आरी",
+    "कीटनाशक",
+    "कौन से प्रोडक्ट",
+    "क्या बेचते",
+    "खाद",
+    "घास कटर",
+    "चारा कटर",
+    "जनरेटर",
+    "टिलर",
+    "ड्रिल",
+    "दूध की मशीन",
+    "पानी का पंप",
+    "बीज",
+    "मिलेगा क्या",
+    "स्प्रेयर",
+    "কী বিক্রি",
+    "কীটনাশক",
+    "কোন প্রোডাক্ট",
+    "খড় কাটার",
+    "ঘাস কাটার",
+    "জলের পাম্প",
+    "জেনারেটর",
+    "টিলার",
+    "ড্রিল",
+    "দুধের মেশিন",
+    "পাওয়া যাবে কি",
+    "বীজ",
+    "সার",
+    "স্প্রেয়ার"
+   ],
+   "q": {
+    "en": [
+     "What products do you sell?",
+     "What do you have?"
+    ],
+    "hi": [
+     "आप क्या बेचते हैं?",
+     "आपके पास क्या है?"
+    ],
+    "bn": [
+     "আপনারা কী বিক্রি করেন?",
+     "আপনাদের কী আছে?"
+    ]
+   },
+   "a": {
+    "en": "Toolsvilla sells machines and tools across five areas:\n• Farm & garden — brush cutters, sprayers, tillers, chainsaws\n• Pumps & motors — irrigation and domestic pumps, engines\n• Dairy & food processing — chaff cutters, milking machines, grinders, packaging\n• Workshop & MRO — drills, grinders, welding, compressors\n• Lab & measuring tools\nTell me the job you need done and I'll narrow it down.",
+    "hi": "Toolsvilla पाँच क्षेत्रों में मशीनें और औज़ार बेचता है:\n• खेती और बगीचा — ब्रश कटर, स्प्रेयर, टिलर, चेनसॉ\n• पंप और मोटर — सिंचाई और घरेलू पंप, इंजन\n• डेयरी और फूड प्रोसेसिंग — चारा कटर, दूध निकालने की मशीन, ग्राइंडर, पैकेजिंग\n• वर्कशॉप — ड्रिल, ग्राइंडर, वेल्डिंग, कंप्रेसर\n• लैब और नापने के औज़ार\nकाम बताइए, मैं छाँट दूंगा।",
+    "bn": "Toolsvilla পাঁচটি ক্ষেত্রে মেশিন আর যন্ত্রপাতি বিক্রি করে:\n• চাষ ও বাগান — ব্রাশ কাটার, স্প্রেয়ার, টিলার, চেনসো\n• পাম্প ও মোটর — সেচ ও ঘরোয়া পাম্প, ইঞ্জিন\n• ডেয়ারি ও ফুড প্রসেসিং — খড় কাটার, দুধ দোয়ার মেশিন, গ্রাইন্ডার, প্যাকেজিং\n• ওয়ার্কশপ — ড্রিল, গ্রাইন্ডার, ওয়েল্ডিং, কম্প্রেসর\n• ল্যাব ও মাপার যন্ত্র\nকাজটা বলুন, আমি বেছে দেব।"
+   },
+   "followUp": null,
+   "specificity": 1
+  },
+  {
+   "id": "cat-02",
+   "category": "catalogue",
+   "verified": true,
+   "source": "live catalogue, 21 Aug 2026",
+   "keywords": [
+    "bhav",
+    "daam kya",
+    "how much",
+    "how much does",
+    "how much is",
+    "kimat",
+    "kitna hai",
+    "kitna hoga",
+    "kitne hai",
+    "kitne ka",
+    "kitne ka hai",
+    "kitne me",
+    "machine price",
+    "price kitna",
+    "price list",
+    "price of",
+    "price of your",
+    "price of your products",
+    "price range",
+    "product price",
+    "rate",
+    "rate list",
+    "tell me the price",
+    "the price",
+    "what is the price",
+    "कितना है",
+    "कितने का",
+    "कितने में",
+    "कितने हैं",
+    "कीमत",
+    "कीमत क्या",
+    "दाम",
+    "दाम क्या",
+    "भाव",
+    "रेट",
+    "কত টাকা",
+    "কত দাম",
+    "কত পড়বে",
+    "কত হবে",
+    "দর",
+    "দাম",
+    "দাম কত",
+    "রেট"
+   ],
+   "q": {
+    "en": [
+     "What is the price of your products?",
+     "How much do your machines cost?",
+     "Tell me the price of your product"
+    ],
+    "hi": [
+     "आपके प्रोडक्ट की कीमत क्या है?",
+     "मशीनें कितने की हैं?"
+    ],
+    "bn": [
+     "আপনাদের প্রোডাক্টের দাম কত?",
+     "মেশিনগুলো কত টাকা?"
+    ]
+   },
+   "a": {
+    "en": "It depends on the machine. A rough range from what's in stock right now:\n• Angle grinder — ₹1,350\n• Electric grass cutter — ₹1,950\n• 52cc petrol brush cutter — ₹6,150\n• Hand milking machine, 15 L — ₹6,099\n• Petrol water pump, 6.5 HP — ₹8,650\n• Mini power tiller — ₹9,900\n• Chaff cutter with 1 HP motor — ₹17,999\nTell me the job and I'll give you exact prices with the monthly EMI.",
+    "hi": "मशीन पर निर्भर करता है। अभी स्टॉक में जो है, उसका मोटा अंदाज़:\n• एंगल ग्राइंडर — ₹1,350\n• बिजली वाला घास कटर — ₹1,950\n• 52cc पेट्रोल ब्रश कटर — ₹6,150\n• हाथ से चलने वाली दूध मशीन, 15 लीटर — ₹6,099\n• पेट्रोल पंप, 6.5 HP — ₹8,650\n• मिनी पावर टिलर — ₹9,900\n• 1 HP मोटर वाला चारा कटर — ₹17,999\nकाम बताइए, मैं सही कीमत और महीने की किश्त बता दूंगा।",
+    "bn": "মেশিনের উপর নির্ভর করে। এখন স্টকে যা আছে, তার মোটামুটি হিসেব:\n• অ্যাঙ্গেল গ্রাইন্ডার — ₹১,৩৫০\n• বৈদ্যুতিক ঘাস কাটার — ₹১,৯৫০\n• ৫২cc পেট্রল ব্রাশ কাটার — ₹৬,১৫০\n• হাতে চালানো দুধের মেশিন, ১৫ লিটার — ₹৬,০৯৯\n• পেট্রল পাম্প, ৬.৫ HP — ₹৮,৬৫০\n• মিনি পাওয়ার টিলার — ₹৯,৯০০\n• ১ HP মোটরের খড় কাটার — ₹১৭,৯৯৯\nকাজটা বলুন, আমি সঠিক দাম আর মাসিক কিস্তি বলে দেব।"
+   },
+   "followUp": null,
+   "specificity": 1
+  },
+  {
+   "id": "cat-03",
+   "category": "catalogue",
+   "verified": true,
+   "source": "live catalogue",
+   "keywords": [
+    "budget",
+    "cheapest",
+    "cheapest machine",
+    "kam paise",
+    "lowest price",
+    "sabse sasta",
+    "sasti machine",
+    "कम दाम",
+    "सबसे सस्ता",
+    "सस्ती मशीन",
+    "কম দামে",
+    "কম দামের মেশিন",
+    "সবচেয়ে সস্তা"
+   ],
+   "q": {
+    "en": [
+     "What is your cheapest machine?",
+     "Something in a low budget"
+    ],
+    "hi": [
+     "सबसे सस्ती मशीन कौन सी है?",
+     "कम बजट में क्या मिलेगा?"
+    ],
+    "bn": [
+     "সবচেয়ে সস্তা মেশিন কোনটা?",
+     "কম বাজেটে কী পাব?"
+    ]
+   },
+   "a": {
+    "en": "Depends what work you need. The cheapest working machines by job:\n• Cutting grass — electric trimmer, ₹1,950\n• Workshop — angle grinder, ₹1,350\n• Milking — hand operated, 15 L, ₹6,099\n• Watering — petrol pump, ₹7,800\n• Cutting fodder — hand operated, ₹10,135\nTell me the job and your budget and I'll show you three that fit.",
+    "hi": "काम पर निर्भर करता है। हर काम की सबसे सस्ती चलने लायक मशीन:\n• घास काटना — बिजली वाला ट्रिमर, ₹1,950\n• वर्कशॉप — एंगल ग्राइंडर, ₹1,350\n• दूध — हाथ से चलने वाली, 15 लीटर, ₹6,099\n• पानी — पेट्रोल पंप, ₹7,800\n• चारा काटना — हाथ से चलने वाला, ₹10,135\nकाम और बजट बताइए, तीन विकल्प दिखाता हूँ।",
+    "bn": "কাজের উপর নির্ভর করে। প্রতিটি কাজের সবচেয়ে সস্তা চলনসই মেশিন:\n• ঘাস কাটা — বৈদ্যুতিক ট্রিমার, ₹১,৯৫০\n• ওয়ার্কশপ — অ্যাঙ্গেল গ্রাইন্ডার, ₹১,৩৫০\n• দুধ — হাতে চালানো, ১৫ লিটার, ₹৬,০৯৯\n• জল — পেট্রল পাম্প, ₹৭,৮০০\n• খড় কাটা — হাতে চালানো, ₹১০,১৩৫\nকাজ আর বাজেট বলুন, তিনটে বিকল্প দেখাচ্ছি।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "cat-04",
+   "category": "catalogue",
+   "verified": true,
+   "source": "Play Store listing; toolsvilla.com PDP",
+   "keywords": [
+    "brands",
+    "which brand",
+    "original",
+    "genuine",
+    "branded",
+    "ब्रांड",
+    "असली",
+    "कंपनी",
+    "ব্র্যান্ড",
+    "আসল"
+   ],
+   "q": {
+    "en": [
+     "Which brands do you sell?",
+     "Are the products original?"
+    ],
+    "hi": [
+     "आप कौन से ब्रांड बेचते हैं?",
+     "प्रोडक्ट असली हैं?"
+    ],
+    "bn": [
+     "আপনারা কোন ব্র্যান্ড বিক্রি করেন?",
+     "প্রোডাক্ট কি আসল?"
+    ]
+   },
+   "a": {
+    "en": "Toolsvilla lists 500+ brands, including Honda, Stihl, Makita, Bosch, Dewalt, KisanKraft, Neptune, Dongcheng and Total, plus GRAMSTRONG, which is Toolsvilla's own label. Every machine ships with a GST invoice and the manufacturer's warranty. If a listing looks wrong to you, tap \"Report wrong listing\" on the product page — that goes to a real person.",
+    "hi": "Toolsvilla पर 500+ ब्रांड हैं — Honda, Stihl, Makita, Bosch, Dewalt, KisanKraft, Neptune, Dongcheng, Total, और GRAMSTRONG जो Toolsvilla का अपना ब्रांड है। हर मशीन के साथ GST बिल और कंपनी की वारंटी आती है। अगर कोई लिस्टिंग गलत लगे तो प्रोडक्ट पेज पर \"Report wrong listing\" दबाइए — वह असली आदमी तक जाता है।",
+    "bn": "Toolsvilla-তে ৫০০+ ব্র্যান্ড আছে — Honda, Stihl, Makita, Bosch, Dewalt, KisanKraft, Neptune, Dongcheng, Total, আর GRAMSTRONG যেটা Toolsvilla-র নিজের ব্র্যান্ড। প্রতিটি মেশিনের সঙ্গে GST বিল আর কোম্পানির ওয়ারেন্টি আসে। কোনও লিস্টিং ভুল মনে হলে প্রোডাক্ট পেজে \"Report wrong listing\" চাপুন — সেটা সত্যিকারের লোকের কাছে যায়।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "cat-05",
+   "category": "catalogue",
+   "verified": true,
+   "source": "toolsvilla.com/page/return-policy; live catalogue",
+   "keywords": [
+    "spare parts",
+    "spares",
+    "blade",
+    "gear",
+    "nozzle",
+    "पुर्जे",
+    "ब्लेड",
+    "स्पेयर",
+    "খুচরো",
+    "ব্লেড",
+    "যন্ত্রাংশ"
+   ],
+   "q": {
+    "en": [
+     "Do you sell spare parts?",
+     "I need blades for my chaff cutter"
+    ],
+    "hi": [
+     "क्या आप पुर्जे बेचते हैं?",
+     "मुझे चारा कटर के ब्लेड चाहिए"
+    ],
+    "bn": [
+     "আপনারা কি খুচরো যন্ত্রাংশ বিক্রি করেন?",
+     "আমার খড় কাটার ব্লেড দরকার"
+    ]
+   },
+   "a": {
+    "en": "Yes — blades, gear sets, nozzles, recoil starters, cage wheels and more. Common ones:\n• Chaff cutter blade, pack of 2 — ₹575\n• Chaff cutter gear set, 13 teeth cast iron — ₹849\n• Milking machine cow liners, pack of 4 — ₹799\n• Recoil starter for 6.5 HP engine — ₹380\nOne warning worth knowing: spares bought for a machine you did NOT buy from Toolsvilla cannot be returned, so tell me your exact model and I'll check the fit first.",
+    "hi": "हाँ — ब्लेड, गियर सेट, नोज़ल, रिकॉइल स्टार्टर, केज व्हील और भी। आम चीज़ें:\n• चारा कटर ब्लेड, 2 का पैक — ₹575\n• चारा कटर गियर सेट, 13 दांत ढलवाँ लोहा — ₹849\n• दूध मशीन के काऊ लाइनर, 4 का पैक — ₹799\n• 6.5 HP इंजन का रिकॉइल स्टार्टर — ₹380\nएक बात जान लीजिए: जो मशीन Toolsvilla से नहीं ली, उसके पुर्ज़े वापस नहीं होते। इसलिए अपना मॉडल बताइए, मैं पहले फिटिंग जाँच लूंगा।",
+    "bn": "হ্যাঁ — ব্লেড, গিয়ার সেট, নজল, রিকয়েল স্টার্টার, কেজ হুইল আরও অনেক কিছু। সাধারণগুলো:\n• খড় কাটার ব্লেড, ২টির প্যাক — ₹৫৭৫\n• খড় কাটার গিয়ার সেট, ১৩ দাঁত ঢালাই লোহা — ₹৮৪৯\n• দুধের মেশিনের কাউ লাইনার, ৪টির প্যাক — ₹৭৯৯\n• ৬.৫ HP ইঞ্জিনের রিকয়েল স্টার্টার — ₹৩৮০\nএকটা কথা জেনে রাখুন: যে মেশিন Toolsvilla থেকে কেনেননি, তার যন্ত্রাংশ ফেরত হয় না। তাই আপনার মডেল বলুন, আমি আগে ফিটিং দেখে নেব।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "cat-06",
+   "category": "catalogue",
+   "verified": true,
+   "source": "toolsvilla.com chaff cutter category",
+   "keywords": [
+    "in stock",
+    "stock hai",
+    "out of stock",
+    "स्टॉक",
+    "उपलब्ध",
+    "স্টক",
+    "পাওয়া যাবে"
+   ],
+   "q": {
+    "en": [
+     "Is it in stock?",
+     "Do you have it available?"
+    ],
+    "hi": [
+     "क्या यह स्टॉक में है?",
+     "उपलब्ध है क्या?"
+    ],
+    "bn": [
+     "এটা কি স্টকে আছে?",
+     "পাওয়া যাবে?"
+    ]
+   },
+   "a": {
+    "en": "Tell me which machine and I'll check. Stock moves — in the chaff cutter category, for example, 151 of 176 listings are in stock right now. If something is out, I'll show you the closest machine that isn't.",
+    "hi": "कौन सी मशीन, बताइए, मैं देख लेता हूँ। स्टॉक बदलता रहता है — जैसे चारा कटर में अभी 176 में से 151 स्टॉक में हैं। अगर कुछ खत्म है तो मैं उसके सबसे नज़दीक वाली मशीन दिखा दूंगा।",
+    "bn": "কোন মেশিন বলুন, আমি দেখে নিচ্ছি। স্টক বদলায় — যেমন খড় কাটারে এখন ১৭৬টার মধ্যে ১৫১টা স্টকে আছে। কিছু শেষ হলে আমি তার সবচেয়ে কাছের মেশিনটা দেখাব।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "cat-07",
+   "category": "catalogue",
+   "verified": true,
+   "source": "toolsvilla.com PDP 'Buy In Bulk'",
+   "keywords": [
+    "bulk",
+    "wholesale",
+    "dealer",
+    "distributor",
+    "quantity",
+    "थोक",
+    "डीलर",
+    "बल्क",
+    "পাইকারি",
+    "ডিলার"
+   ],
+   "q": {
+    "en": [
+     "Can I buy in bulk?",
+     "Do you give wholesale rates?",
+     "I want a dealership"
+    ],
+    "hi": [
+     "क्या थोक में खरीद सकते हैं?",
+     "थोक भाव मिलेगा?",
+     "डीलरशिप चाहिए"
+    ],
+    "bn": [
+     "পাইকারি কিনতে পারি?",
+     "পাইকারি দাম দেবেন?",
+     "ডিলারশিপ চাই"
+    ]
+   },
+   "a": {
+    "en": "Yes. Every product page has a \"Buy in Bulk\" button that sends your quantity to the team for a quote — usually back within a working day. For an FPO, a dairy co-operative or a Custom Hiring Centre, say so, because the pricing works differently. For a dealership, ask me for the seller team and I'll pass you over.",
+    "hi": "हाँ। हर प्रोडक्ट पेज पर \"Buy in Bulk\" बटन है, वहाँ मात्रा भेजिए, टीम भाव बता देगी — आम तौर पर एक कार्यदिवस में। FPO, दूध सहकारी समिति या कस्टम हायरिंग सेंटर हो तो बता दीजिए, उनका भाव अलग होता है। डीलरशिप के लिए कहिए, मैं सेलर टीम से जोड़ दूंगा।",
+    "bn": "হ্যাঁ। প্রতিটি প্রোডাক্ট পেজে \"Buy in Bulk\" বোতাম আছে, সেখানে পরিমাণ পাঠান, টিম দাম বলে দেবে — সাধারণত এক কর্মদিবসে। FPO, দুগ্ধ সমবায় বা কাস্টম হায়ারিং সেন্টার হলে বলুন, তাদের দাম আলাদা। ডিলারশিপের জন্য বলুন, আমি সেলার টিমের সঙ্গে জুড়ে দেব।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "emi-01",
+   "category": "money",
+   "verified": false,
+   "source": "prototype — Toolsvilla does not surface EMI on PDP today",
+   "keywords": [
+    "emi",
+    "emi available",
+    "emi hai",
+    "emi milegi",
+    "finance",
+    "installment",
+    "instalment",
+    "kishti",
+    "kist",
+    "loan",
+    "monthly payment",
+    "किश्त",
+    "किश्त मिलेगी",
+    "किस्त",
+    "महीने",
+    "मासिक",
+    "लोन",
+    "ঋণ",
+    "কিস্তি",
+    "কিস্তি পাওয়া",
+    "মাসিক"
+   ],
+   "q": {
+    "en": [
+     "Is EMI available?",
+     "Can I pay monthly?",
+     "Do you have installments?"
+    ],
+    "hi": [
+     "क्या EMI मिलेगी?",
+     "किश्त में ले सकते हैं?",
+     "मासिक भुगतान होगा?"
+    ],
+    "bn": [
+     "EMI পাওয়া যাবে?",
+     "কিস্তিতে নেওয়া যায়?",
+     "মাসিক দেওয়া যাবে?"
+    ]
+   },
+   "a": {
+    "en": "Yes, on orders above ₹5,000. You'll see the monthly figure right under the price — the ₹17,999 chaff cutter is ₹1,650 a month over 12 months at about 18% a year. You can also pick 6 or 18 months. No credit card needed; approval usually takes under 10 minutes and checking does not affect your credit score.",
+    "hi": "हाँ, ₹5,000 से ऊपर के ऑर्डर पर। कीमत के नीचे ही महीने की रकम दिख जाएगी — ₹17,999 वाला चारा कटर 12 महीने में ₹1,650 प्रति माह, लगभग 18% सालाना। 6 या 18 महीने भी चुन सकते हैं। क्रेडिट कार्ड की ज़रूरत नहीं; मंज़ूरी आम तौर पर 10 मिनट में मिल जाती है और जाँच से आपका क्रेडिट स्कोर खराब नहीं होता।",
+    "bn": "হ্যাঁ, ₹৫,০০০-এর উপরের অর্ডারে। দামের ঠিক নিচেই মাসিক টাকাটা দেখতে পাবেন — ₹১৭,৯৯৯-এর খড় কাটার ১২ মাসে মাসে ₹১,৬৫০, বছরে প্রায় ১৮%। ৬ বা ১৮ মাসও বেছে নিতে পারেন। ক্রেডিট কার্ড লাগে না; অনুমোদন সাধারণত ১০ মিনিটে হয় আর যাচাই করলে আপনার ক্রেডিট স্কোর খারাপ হয় না।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "emi-02",
+   "category": "money",
+   "verified": false,
+   "source": "prototype",
+   "keywords": [
+    "emi documents",
+    "kya chahiye emi",
+    "aadhaar",
+    "pan",
+    "documents for emi",
+    "कागज़",
+    "दस्तावेज़",
+    "आधार",
+    "কাগজ",
+    "আধার"
+   ],
+   "q": {
+    "en": [
+     "What documents do I need for EMI?"
+    ],
+    "hi": [
+     "EMI के लिए कौन से कागज़ चाहिए?"
+    ],
+    "bn": [
+     "EMI-র জন্য কী কাগজ লাগবে?"
+    ]
+   },
+   "a": {
+    "en": "Three things: your Aadhaar number, a bank account in your name, and one recent photo. No property papers, no guarantor, no salary slip.",
+    "hi": "तीन चीज़ें: आपका आधार नंबर, आपके नाम का बैंक खाता, और एक ताज़ा फोटो। ज़मीन के कागज़, गारंटर या तनख्वाह की पर्ची नहीं चाहिए।",
+    "bn": "তিনটে জিনিস: আপনার আধার নম্বর, আপনার নামে ব্যাঙ্ক অ্যাকাউন্ট, আর একটা সাম্প্রতিক ছবি। জমির কাগজ, জামিনদার বা বেতনের কাগজ লাগে না।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "emi-03",
+   "category": "money",
+   "verified": false,
+   "source": "prototype; informal rate benchmark from AgFunderNews on rural lending",
+   "keywords": [
+    "interest rate",
+    "byaj",
+    "सूद",
+    "ब्याज",
+    "interest",
+    "सूद दर",
+    "সুদ",
+    "সুদের হার"
+   ],
+   "q": {
+    "en": [
+     "What is the interest rate?",
+     "How much interest on EMI?"
+    ],
+    "hi": [
+     "ब्याज दर क्या है?",
+     "किश्त पर कितना ब्याज लगेगा?"
+    ],
+    "bn": [
+     "সুদের হার কত?",
+     "কিস্তিতে কত সুদ লাগবে?"
+    ]
+   },
+   "a": {
+    "en": "About 18% a year on reducing balance. On the ₹17,999 chaff cutter over 12 months that works out to roughly ₹1,801 of interest — ₹19,800 repaid in total. Your actual rate depends on the lender's assessment. For comparison, informal rural lenders often charge 30–48%.",
+    "hi": "लगभग 18% सालाना, घटती हुई रकम पर। ₹17,999 वाले चारा कटर पर 12 महीने में करीब ₹1,801 ब्याज बनता है — कुल ₹19,800 चुकाना होगा। आपकी असली दर बैंक के आकलन पर निर्भर करती है। तुलना के लिए, गाँव के साहूकार अक्सर 30–48% लेते हैं।",
+    "bn": "বছরে প্রায় ১৮%, কমতে থাকা মূলধনের উপর। ₹১৭,৯৯৯-এর খড় কাটারে ১২ মাসে প্রায় ₹১,৮০১ সুদ হয় — মোট ₹১৯,৮০০ শোধ করতে হবে। আপনার আসল হার ঋণদাতার বিচারের উপর নির্ভর করে। তুলনার জন্য, গ্রামের মহাজন প্রায়ই ৩০–৪৮% নেয়।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "cod-01",
+   "category": "money",
+   "verified": true,
+   "source": "toolsvilla.com/page/payment-policy",
+   "keywords": [
+    "cod",
+    "cash on delivery",
+    "paise dene",
+    "नकद",
+    "कैश ऑन डिलीवरी",
+    "डिलीवरी पर पैसे",
+    "ক্যাশ অন ডেলিভারি",
+    "হাতে হাতে টাকা"
+   ],
+   "q": {
+    "en": [
+     "Is cash on delivery available?",
+     "Can I pay when it arrives?"
+    ],
+    "hi": [
+     "कैश ऑन डिलीवरी है?",
+     "सामान आने पर पैसे दे सकते हैं?"
+    ],
+    "bn": [
+     "ক্যাশ অন ডেলিভারি আছে?",
+     "জিনিস এলে টাকা দিতে পারি?"
+    ]
+   },
+   "a": {
+    "en": "Yes on most products, but a booking amount is needed upfront because these machines are heavy and expensive to send back. On a ₹17,999 order you pay ₹2,000 now and ₹15,999 to the delivery person. Below ₹3,000 there is no COD, and above ₹2 lakh the order must be fully prepaid.",
+    "hi": "ज़्यादातर प्रोडक्ट पर हाँ, लेकिन पहले कुछ बुकिंग रकम देनी होती है क्योंकि ये मशीनें भारी हैं और वापस भेजना महंगा पड़ता है। ₹17,999 के ऑर्डर पर अभी ₹2,000 और बाकी ₹15,999 डिलीवरी वाले को। ₹3,000 से कम पर COD नहीं है, और ₹2 लाख से ऊपर पूरा पैसा पहले देना होगा।",
+    "bn": "বেশিরভাগ প্রোডাক্টে হ্যাঁ, তবে আগে কিছু বুকিং টাকা দিতে হয়, কারণ এই মেশিনগুলো ভারী আর ফেরত পাঠাতে খরচ বেশি। ₹১৭,৯৯৯-এর অর্ডারে এখন ₹২,০০০ আর বাকি ₹১৫,৯৯৯ ডেলিভারির লোককে। ₹৩,০০০-এর কম হলে COD নেই, আর ₹২ লাখের উপরে পুরো টাকা আগে দিতে হবে।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "cod-02",
+   "category": "money",
+   "verified": true,
+   "source": "toolsvilla.com/page/payment-policy",
+   "keywords": [
+    "advance",
+    "advance kitna",
+    "booking amount",
+    "cash on delivery kitna",
+    "cod kitna",
+    "delivery kitna",
+    "how much advance",
+    "kitna advance",
+    "kitna dena",
+    "pehle kitna",
+    "token",
+    "एडवांस",
+    "कितना एडवांस",
+    "कितना पहले",
+    "बुकिंग रकम",
+    "অগ্রিম",
+    "আগে কত",
+    "কত অগ্রিম",
+    "পেমেন্ট আগে"
+   ],
+   "q": {
+    "en": [
+     "How much do I pay in advance for COD?",
+     "What is the booking amount?",
+     "How much advance for cash on delivery?"
+    ],
+    "hi": [
+     "COD में कितना एडवांस देना होगा?",
+     "बुकिंग रकम कितनी है?"
+    ],
+    "bn": [
+     "COD-তে কত অগ্রিম দিতে হবে?",
+     "বুকিং টাকা কত?"
+    ]
+   },
+   "a": {
+    "en": "It goes by order value:\n• Below ₹3,000 — no COD\n• ₹3,000–₹10,000 — ₹1,000\n• ₹10,000–₹20,000 — ₹2,000\n• ₹20,000–₹30,000 — ₹3,000\n• ₹30,000–₹50,000 — ₹5,000\n• ₹50,000–₹75,000 — ₹25,000\n• ₹75,000–₹2 lakh — half the order value\n• Above ₹2 lakh — full payment upfront\nYou'll get a payment link on WhatsApp or email.",
+    "hi": "ऑर्डर की रकम के हिसाब से:\n• ₹3,000 से कम — COD नहीं\n• ₹3,000–₹10,000 — ₹1,000\n• ₹10,000–₹20,000 — ₹2,000\n• ₹20,000–₹30,000 — ₹3,000\n• ₹30,000–₹50,000 — ₹5,000\n• ₹50,000–₹75,000 — ₹25,000\n• ₹75,000–₹2 लाख — आधी रकम\n• ₹2 लाख से ऊपर — पूरा पैसा पहले\nपेमेंट लिंक WhatsApp या ईमेल पर आ जाएगा।",
+    "bn": "অর্ডারের টাকার হিসেবে:\n• ₹৩,০০০-এর কম — COD নেই\n• ₹৩,০০০–₹১০,০০০ — ₹১,০০০\n• ₹১০,০০০–₹২০,০০০ — ₹২,০০০\n• ₹২০,০০০–₹৩০,০০০ — ₹৩,০০০\n• ₹৩০,০০০–₹৫০,০০০ — ₹৫,০০০\n• ₹৫০,০০০–₹৭৫,০০০ — ₹২৫,০০০\n• ₹৭৫,০০০–₹২ লাখ — অর্ধেক টাকা\n• ₹২ লাখের উপরে — পুরো টাকা আগে\nপেমেন্ট লিঙ্ক WhatsApp বা ইমেলে চলে আসবে।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "pay-01",
+   "category": "money",
+   "verified": true,
+   "source": "toolsvilla.com/page/payment-policy",
+   "keywords": [
+    "card",
+    "gpay",
+    "how can i pay",
+    "how do i pay",
+    "how to pay",
+    "net banking",
+    "paise kaise",
+    "pay kaise",
+    "pay online",
+    "payment kaise",
+    "payment methods",
+    "payment option",
+    "paytm",
+    "phonepe",
+    "upi",
+    "कैसे पैसे",
+    "कैसे भुगतान",
+    "पेमेंट",
+    "पैसे कैसे",
+    "भुगतान",
+    "কীভাবে টাকা",
+    "কীভাবে দেব",
+    "টাকা কীভাবে",
+    "পেমেন্ট"
+   ],
+   "q": {
+    "en": [
+     "How can I pay?",
+     "Do you accept UPI?",
+     "What payment options do you accept?"
+    ],
+    "hi": [
+     "भुगतान कैसे करें?",
+     "UPI चलेगा?"
+    ],
+    "bn": [
+     "কীভাবে টাকা দেব?",
+     "UPI চলবে?"
+    ]
+   },
+   "a": {
+    "en": "UPI, debit and credit cards, net banking and digital wallets — through CCAvenue and PayU, both SSL secured. Cash on delivery is available with a booking amount, and EMI on orders above ₹5,000. Prices already include shipping and packaging.",
+    "hi": "UPI, डेबिट और क्रेडिट कार्ड, नेट बैंकिंग और वॉलेट — CCAvenue और PayU के ज़रिए, दोनों SSL सुरक्षित। कैश ऑन डिलीवरी बुकिंग रकम के साथ मिलती है, और ₹5,000 से ऊपर EMI। कीमत में शिपिंग और पैकिंग पहले से शामिल है।",
+    "bn": "UPI, ডেবিট ও ক্রেডিট কার্ড, নেট ব্যাঙ্কিং আর ওয়ালেট — CCAvenue আর PayU-র মাধ্যমে, দুটোই SSL সুরক্ষিত। বুকিং টাকা দিয়ে ক্যাশ অন ডেলিভারি আছে, আর ₹৫,০০০-এর উপরে EMI। দামে শিপিং আর প্যাকিং আগে থেকেই ধরা আছে।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "pay-02",
+   "category": "money",
+   "verified": true,
+   "source": "toolsvilla.com PDP prepaid offer",
+   "keywords": [
+    "prepaid discount",
+    "online discount",
+    "save money paying online",
+    "छूट",
+    "ऑनलाइन छूट",
+    "अग्रिम भुगतान",
+    "অনলাইনে ছাড়",
+    "আগে টাকা"
+   ],
+   "q": {
+    "en": [
+     "Is there a discount if I pay online?"
+    ],
+    "hi": [
+     "ऑनलाइन पैसे देने पर छूट मिलेगी?"
+    ],
+    "bn": [
+     "অনলাইনে টাকা দিলে ছাড় পাব?"
+    ]
+   },
+   "a": {
+    "en": "Yes. Paying online instead of cash on delivery saves you money on most machines — ₹270 on the ₹17,999 chaff cutter, for example. It also gets your order dispatched faster, because there's no booking-amount call to make first.",
+    "hi": "हाँ। कैश ऑन डिलीवरी के बजाय ऑनलाइन देने पर ज़्यादातर मशीनों पर बचत होती है — जैसे ₹17,999 वाले चारा कटर पर ₹270। ऑर्डर जल्दी भी निकलता है, क्योंकि बुकिंग रकम के लिए फोन नहीं करना पड़ता।",
+    "bn": "হ্যাঁ। ক্যাশ অন ডেলিভারির বদলে অনলাইনে দিলে বেশিরভাগ মেশিনে সাশ্রয় হয় — যেমন ₹১৭,৯৯৯-এর খড় কাটারে ₹২৭০। অর্ডারও তাড়াতাড়ি বেরোয়, কারণ বুকিং টাকার জন্য ফোন করতে হয় না।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "coin-01",
+   "category": "money",
+   "verified": false,
+   "source": "coin grant is real on PDP; the rupee value and expiry are the prototype's fix for an unexplained currency",
+   "keywords": [
+    "tv coins",
+    "coins",
+    "reward",
+    "points",
+    "loyalty",
+    "सिक्के",
+    "कॉइन",
+    "रिवॉर्ड",
+    "কয়েন",
+    "পয়েন্ট"
+   ],
+   "q": {
+    "en": [
+     "What are TV Coins?",
+     "What can I do with coins?"
+    ],
+    "hi": [
+     "TV Coins क्या हैं?",
+     "सिक्कों का क्या करूँ?"
+    ],
+    "bn": [
+     "TV Coins কী?",
+     "কয়েন দিয়ে কী হবে?"
+    ]
+   },
+   "a": {
+    "en": "TV Coins are Toolsvilla's reward points. 1 coin = ₹1 off your next order. You earn about 2% of your order value — 360 coins on a ₹17,999 machine — plus 200 for a written review and 200 more for a review video. They can cover up to 20% of an order and they expire 12 months after you earn them.",
+    "hi": "TV Coins, Toolsvilla के इनाम अंक हैं। 1 सिक्का = अगले ऑर्डर पर ₹1 की छूट। ऑर्डर की लगभग 2% रकम मिलती है — ₹17,999 की मशीन पर 360 सिक्के — साथ ही लिखित समीक्षा पर 200 और वीडियो समीक्षा पर 200 और। ये ऑर्डर के 20% तक काम आते हैं और कमाने के 12 महीने बाद खत्म हो जाते हैं।",
+    "bn": "TV Coins হল Toolsvilla-র পুরস্কার পয়েন্ট। ১ কয়েন = পরের অর্ডারে ₹১ ছাড়। অর্ডারের প্রায় ২% পাওয়া যায় — ₹১৭,৯৯৯-এর মেশিনে ৩৬০ কয়েন — সঙ্গে লেখা রিভিউয়ে ২০০ আর ভিডিও রিভিউয়ে আরও ২০০। এগুলো অর্ডারের ২০% পর্যন্ত কাজে লাগে আর পাওয়ার ১২ মাস পরে শেষ হয়ে যায়।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "gst-01",
+   "category": "money",
+   "verified": true,
+   "source": "toolsvilla.com/page/payment-policy — prices inclusive of GST",
+   "keywords": [
+    "gst",
+    "invoice",
+    "bill",
+    "tax",
+    "input credit",
+    "जीएसटी",
+    "बिल",
+    "चालान",
+    "কর",
+    "বিল",
+    "চালান"
+   ],
+   "q": {
+    "en": [
+     "Will I get a GST invoice?",
+     "Can I claim input credit?"
+    ],
+    "hi": [
+     "GST बिल मिलेगा?",
+     "इनपुट क्रेडिट ले सकते हैं?"
+    ],
+    "bn": [
+     "GST বিল পাব?",
+     "ইনপুট ক্রেডিট নিতে পারব?"
+    ]
+   },
+   "a": {
+    "en": "Yes. Every order ships with a GST invoice, and the price shown already includes GST. Add your GSTIN at checkout and it prints on the invoice so your accountant can claim input credit. If an invoice is missing, ask for it and it'll be re-sent.",
+    "hi": "हाँ। हर ऑर्डर के साथ GST बिल आता है, और दिखाई गई कीमत में GST पहले से शामिल है। चेकआउट पर अपना GSTIN डाल दीजिए, वह बिल पर छप जाएगा ताकि आपका मुनीम इनपुट क्रेडिट ले सके। बिल न मिले तो कहिए, दोबारा भेज दिया जाएगा।",
+    "bn": "হ্যাঁ। প্রতিটি অর্ডারের সঙ্গে GST বিল আসে, আর দেখানো দামে GST আগে থেকেই ধরা আছে। চেকআউটে আপনার GSTIN দিন, সেটা বিলে ছাপা হবে যাতে আপনার হিসাবরক্ষক ইনপুট ক্রেডিট নিতে পারেন। বিল না পেলে বলুন, আবার পাঠিয়ে দেওয়া হবে।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "sub-01",
+   "category": "money",
+   "verified": false,
+   "source": "SMAM is a real Ministry of Agriculture scheme; Toolsvilla does not offer this tool today",
+   "keywords": [
+    "subsidy",
+    "smam",
+    "government scheme",
+    "sarkari",
+    "yojana",
+    "सब्सिडी",
+    "सरकारी योजना",
+    "अनुदान",
+    "ভর্তুকি",
+    "সরকারি প্রকল্প"
+   ],
+   "q": {
+    "en": [
+     "Is there a government subsidy?",
+     "How do I get SMAM subsidy?"
+    ],
+    "hi": [
+     "सरकारी सब्सिडी मिलती है?",
+     "SMAM सब्सिडी कैसे मिलेगी?"
+    ],
+    "bn": [
+     "সরকারি ভর্তুকি আছে?",
+     "SMAM ভর্তুকি কীভাবে পাব?"
+    ]
+   },
+   "a": {
+    "en": "Very likely yes. SMAM — the central farm mechanisation scheme — covers up to 50% of machinery cost, and small, marginal, SC/ST and women farmers usually get the higher slab. The exact share is set by your state agriculture department, so I can't promise a figure. Two things worth knowing: subsidy is reimbursed after you buy, so you pay full price first, and EMI can bridge that gap. Tell me your state and the machine and I'll check what you may be eligible for.",
+    "hi": "बहुत संभव है। SMAM — केंद्र की खेती मशीनीकरण योजना — मशीन की लागत का 50% तक देती है, और छोटे, सीमांत, SC/ST तथा महिला किसानों को आम तौर पर ऊपर वाला हिस्सा मिलता है। असली हिस्सा आपके राज्य के कृषि विभाग से तय होता है, इसलिए मैं कोई रकम पक्की नहीं कह सकता। दो बातें जान लीजिए: सब्सिडी खरीदने के बाद वापस मिलती है, यानी पूरा पैसा पहले देना होगा, और उस बीच की खाई किश्त से भरी जा सकती है। राज्य और मशीन बताइए, मैं जाँच कर बताता हूँ।",
+    "bn": "খুব সম্ভব হ্যাঁ। SMAM — কেন্দ্রের কৃষি যন্ত্রায়ন প্রকল্প — মেশিনের খরচের ৫০% পর্যন্ত দেয়, আর ছোট, প্রান্তিক, SC/ST ও মহিলা কৃষকরা সাধারণত বেশি অংশ পান। আসল অংশ আপনার রাজ্যের কৃষি দপ্তর ঠিক করে, তাই আমি কোনও টাকা নিশ্চিত করে বলতে পারি না। দুটো কথা জেনে রাখুন: ভর্তুকি কেনার পরে ফেরত আসে, অর্থাৎ পুরো টাকা আগে দিতে হবে, আর সেই ফাঁকটা কিস্তি দিয়ে ভরাট করা যায়। রাজ্য আর মেশিন বলুন, আমি দেখে বলছি।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "del-01",
+   "category": "delivery",
+   "verified": false,
+   "source": "prototype zone model; Toolsvilla shows a date without asking for a PIN today",
+   "keywords": [
+    "delivery",
+    "how many days",
+    "kitne din",
+    "when will it arrive",
+    "shipping time",
+    "डिलीवरी",
+    "कितने दिन",
+    "कब आएगा",
+    "ডেলিভারি",
+    "কত দিন",
+    "কবে আসবে"
+   ],
+   "q": {
+    "en": [
+     "How many days for delivery?",
+     "When will it arrive?"
+    ],
+    "hi": [
+     "डिलीवरी में कितने दिन लगेंगे?",
+     "कब तक आ जाएगा?"
+    ],
+    "bn": [
+     "ডেলিভারিতে কত দিন লাগবে?",
+     "কবে পৌঁছবে?"
+    ]
+   },
+   "a": {
+    "en": "Tell me your PIN code and I'll give you the real window, not a best case. As a guide: West Bengal, Bihar, Jharkhand and Odisha are 3–5 days; north and west India 4–7; west and south 5–8; Jammu, Kashmir and Ladakh 8–12; the north-east 9–14. Heavy machines go by surface transport, and the driver calls about an hour before arriving.",
+    "hi": "अपना पिन कोड बताइए, मैं असली समय बताऊंगा, सबसे अच्छा वाला नहीं। मोटे तौर पर: पश्चिम बंगाल, बिहार, झारखंड, ओडिशा 3–5 दिन; उत्तर और पश्चिम भारत 4–7; पश्चिम और दक्षिण 5–8; जम्मू, कश्मीर, लद्दाख 8–12; पूर्वोत्तर 9–14। भारी मशीनें सड़क से आती हैं, और ड्राइवर पहुँचने से करीब एक घंटा पहले फोन करता है।",
+    "bn": "আপনার পিন কোড বলুন, আমি আসল সময়টা বলব, সবচেয়ে ভালোটা নয়। মোটামুটি: পশ্চিমবঙ্গ, বিহার, ঝাড়খণ্ড, ওড়িশা ৩–৫ দিন; উত্তর ও পশ্চিম ভারত ৪–৭; পশ্চিম ও দক্ষিণ ৫–৮; জম্মু, কাশ্মীর, লাদাখ ৮–১২; উত্তর-পূর্ব ৯–১৪। ভারী মেশিন সড়কপথে আসে, আর ড্রাইভার পৌঁছনোর প্রায় এক ঘণ্টা আগে ফোন করে।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "del-02",
+   "category": "delivery",
+   "verified": true,
+   "source": "toolsvilla.com/page/payment-policy",
+   "keywords": [
+    "delivery charge",
+    "shipping cost",
+    "free delivery",
+    "डिलीवरी चार्ज",
+    "भाड़ा",
+    "मुफ्त डिलीवरी",
+    "ডেলিভারি খরচ",
+    "ভাড়া"
+   ],
+   "q": {
+    "en": [
+     "What are the delivery charges?",
+     "Is delivery free?"
+    ],
+    "hi": [
+     "डिलीवरी का क्या चार्ज है?",
+     "डिलीवरी मुफ्त है?"
+    ],
+    "bn": [
+     "ডেলিভারি খরচ কত?",
+     "ডেলিভারি কি ফ্রি?"
+    ]
+   },
+   "a": {
+    "en": "The price you see already includes shipping and packaging — nothing extra is added at checkout.",
+    "hi": "जो कीमत दिख रही है उसमें शिपिंग और पैकिंग शामिल है — चेकआउट पर कुछ अलग से नहीं जुड़ता।",
+    "bn": "যে দাম দেখছেন তাতে শিপিং আর প্যাকিং ধরা আছে — চেকআউটে আলাদা কিছু যোগ হয় না।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "del-03",
+   "category": "delivery",
+   "verified": false,
+   "source": "prototype",
+   "keywords": [
+    "deliver to my village",
+    "my pincode",
+    "serviceable",
+    "area",
+    "गाँव में डिलीवरी",
+    "मेरे पिन",
+    "इलाके",
+    "গ্রামে ডেলিভারি",
+    "আমার পিন"
+   ],
+   "q": {
+    "en": [
+     "Do you deliver to my village?",
+     "Is my area serviceable?"
+    ],
+    "hi": [
+     "क्या मेरे गाँव में डिलीवरी होगी?",
+     "मेरा इलाका आता है?"
+    ],
+    "bn": [
+     "আমার গ্রামে ডেলিভারি হবে?",
+     "আমার এলাকা কি হয়?"
+    ]
+   },
+   "a": {
+    "en": "Give me your 6-digit PIN code and I'll check. Toolsvilla ships across India. Two things I'll tell you honestly: the real number of days for your area, and whether an installation partner exists there. In some districts there isn't one yet, and you'll know that before you buy, not after.",
+    "hi": "अपना 6 अंकों का पिन कोड दीजिए, मैं देख लेता हूँ। Toolsvilla पूरे भारत में भेजता है। दो बातें मैं सच बताऊंगा: आपके इलाके के असली दिन, और वहाँ लगवाने वाला है या नहीं। कुछ ज़िलों में अभी नहीं है, और यह आपको खरीदने से पहले पता चलेगा, बाद में नहीं।",
+    "bn": "আপনার ৬ সংখ্যার পিন কোড দিন, আমি দেখে নিচ্ছি। Toolsvilla সারা ভারতে পাঠায়। দুটো কথা সত্যি বলব: আপনার এলাকার আসল দিন, আর সেখানে বসানোর লোক আছে কি না। কিছু জেলায় এখনও নেই, আর সেটা আপনি কেনার আগেই জানবেন, পরে নয়।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "del-04",
+   "category": "delivery",
+   "verified": true,
+   "source": "toolsvilla.com/account/orders",
+   "keywords": [
+    "delivery status",
+    "order kahan",
+    "order status",
+    "order tracking",
+    "track my order",
+    "track order",
+    "where is my order",
+    "ऑर्डर कहाँ",
+    "ट्रैक",
+    "माल कहाँ",
+    "स्थिति",
+    "অর্ডার কোথায়",
+    "ট্র্যাক",
+    "মাল কোথায়"
+   ],
+   "q": {
+    "en": [
+     "Where is my order?",
+     "How do I track my order?"
+    ],
+    "hi": [
+     "मेरा ऑर्डर कहाँ है?",
+     "ऑर्डर कैसे ट्रैक करूँ?"
+    ],
+    "bn": [
+     "আমার অর্ডার কোথায়?",
+     "অর্ডার কীভাবে ট্র্যাক করব?"
+    ]
+   },
+   "a": {
+    "en": "Open \"Track Order\" from the top of the app or the website, or go to your account's Orders page. I can't look up your order myself — I don't have access to your account. If tracking hasn't moved for more than 48 hours, say \"talk to a person\" and I'll hand you to the team on WhatsApp with your order number.",
+    "hi": "ऐप या वेबसाइट के ऊपर \"Track Order\" खोलिए, या अपने खाते के Orders पेज पर जाइए। मैं खुद आपका ऑर्डर नहीं देख सकता — मेरे पास आपके खाते की पहुँच नहीं है। अगर 48 घंटे से ट्रैकिंग नहीं बढ़ी हो तो कहिए \"आदमी से बात करनी है\", मैं ऑर्डर नंबर के साथ टीम से जोड़ दूंगा।",
+    "bn": "অ্যাপ বা ওয়েবসাইটের উপরে \"Track Order\" খুলুন, বা আপনার অ্যাকাউন্টের Orders পেজে যান। আমি নিজে আপনার অর্ডার দেখতে পারি না — আমার আপনার অ্যাকাউন্টে ঢোকার অধিকার নেই। ৪৮ ঘণ্টা ধরে ট্র্যাকিং না এগোলে বলুন \"লোকের সাথে কথা বলব\", আমি অর্ডার নম্বর সহ টিমের সঙ্গে জুড়ে দেব।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "del-05",
+   "category": "delivery",
+   "verified": true,
+   "source": "toolsvilla.com PDP specifications",
+   "keywords": [
+    "heavy",
+    "how heavy",
+    "kitna bhari",
+    "kitna wajan",
+    "unload",
+    "utarna",
+    "weight",
+    "उतारना",
+    "कितना वज़न",
+    "भारी",
+    "वज़न",
+    "ওজন",
+    "কত ওজন",
+    "নামানো",
+    "ভারী"
+   ],
+   "q": {
+    "en": [
+     "How heavy is the machine?",
+     "Will I need help unloading?"
+    ],
+    "hi": [
+     "मशीन कितनी भारी है?",
+     "उतारने में मदद चाहिए होगी?"
+    ],
+    "bn": [
+     "মেশিনটা কত ভারী?",
+     "নামাতে সাহায্য লাগবে?"
+    ]
+   },
+   "a": {
+    "en": "Depends on the machine, and it matters. The 1 HP chaff cutter is 58.5 kg — keep two people ready when the driver calls. Brush cutters and pumps are 8–20 kg and one person manages. Ask me about any specific machine and I'll tell you its weight before you order.",
+    "hi": "मशीन पर निर्भर है, और यह मायने रखता है। 1 HP चारा कटर 58.5 किलो का है — ड्राइवर के फोन करने पर दो लोग तैयार रखिए। ब्रश कटर और पंप 8–20 किलो के होते हैं, एक आदमी संभाल लेता है। किसी भी मशीन के बारे में पूछिए, मैं ऑर्डर से पहले वज़न बता दूंगा।",
+    "bn": "মেশিনের উপর নির্ভর করে, আর এটা গুরুত্বপূর্ণ। ১ HP খড় কাটার ৫৮.৫ কেজি — ড্রাইভার ফোন করলে দুজন লোক তৈরি রাখুন। ব্রাশ কাটার আর পাম্প ৮–২০ কেজি, একজনেই সামলায়। যেকোনো মেশিন নিয়ে জিজ্ঞাসা করুন, আমি অর্ডারের আগে ওজন বলে দেব।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "ret-01",
+   "category": "returns",
+   "verified": true,
+   "source": "toolsvilla.com/page/return-policy",
+   "keywords": [
+    "how to return",
+    "return",
+    "return kaise",
+    "return policy",
+    "wapas",
+    "wapas kaise",
+    "कैसे वापस",
+    "लौटाना",
+    "वापस",
+    "वापसी",
+    "কীভাবে ফেরত",
+    "ফেরত",
+    "ফেরত নীতি"
+   ],
+   "q": {
+    "en": [
+     "What is your return policy?",
+     "Can I return it?"
+    ],
+    "hi": [
+     "वापसी की क्या नीति है?",
+     "वापस कर सकते हैं?"
+    ],
+    "bn": [
+     "ফেরতের নিয়ম কী?",
+     "ফেরত দিতে পারি?"
+    ]
+   },
+   "a": {
+    "en": "You can raise a return within 72 hours of delivery. Pickup is arranged within 2–3 working days and refunds are processed within 5–7 working days after the item is checked. Used or altered items, items damaged by mishandling, and spares bought for a machine not purchased from Toolsvilla cannot be returned. Film the unboxing — it settles a damage claim in minutes instead of days.",
+    "hi": "डिलीवरी के 72 घंटे के भीतर वापसी दर्ज करा सकते हैं। पिकअप 2–3 कार्यदिवस में लग जाता है और जाँच के बाद 5–7 कार्यदिवस में पैसा वापस मिल जाता है। इस्तेमाल की हुई या बदली हुई चीज़ें, गलत तरीके से खराब की गई चीज़ें, और उन मशीनों के पुर्ज़े जो Toolsvilla से नहीं ली गईं — ये वापस नहीं होते। डिब्बा खोलते हुए वीडियो बना लीजिए — नुकसान का दावा दिनों की जगह मिनटों में तय हो जाता है।",
+    "bn": "ডেলিভারির ৭২ ঘণ্টার মধ্যে ফেরত জানাতে পারেন। ২–৩ কর্মদিবসে পিকআপ হয় আর জিনিস দেখার পরে ৫–৭ কর্মদিবসে টাকা ফেরত আসে। ব্যবহার করা বা বদলানো জিনিস, ভুলভাবে নষ্ট করা জিনিস, আর Toolsvilla থেকে না কেনা মেশিনের যন্ত্রাংশ ফেরত হয় না। বাক্স খোলার ভিডিও করে রাখুন — ক্ষতির দাবি দিনের বদলে মিনিটে মিটে যায়।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "ret-02",
+   "category": "returns",
+   "verified": true,
+   "source": "toolsvilla.com/page/return-policy",
+   "keywords": [
+    "damaged",
+    "broken",
+    "toota",
+    "kharab aaya",
+    "टूटा",
+    "खराब",
+    "क्षतिग्रस्त",
+    "ভাঙা",
+    "নষ্ট",
+    "খারাপ এসেছে"
+   ],
+   "q": {
+    "en": [
+     "It arrived damaged",
+     "The machine is broken"
+    ],
+    "hi": [
+     "सामान टूटा हुआ आया है",
+     "मशीन खराब है"
+    ],
+    "bn": [
+     "জিনিসটা ভাঙা এসেছে",
+     "মেশিনটা খারাপ"
+    ]
+   },
+   "a": {
+    "en": "Sorry — let's fix it. Do this now: photograph the damage and the packaging, and upload your unboxing video if you filmed one. Then raise the return within 72 hours of delivery. After checking, you get a full replacement, a part replacement, or a refund. This is the one case where you should go straight to a person — say \"talk to a person\" and I'll hand you over with the photos attached.",
+    "hi": "माफ़ कीजिए — इसे ठीक करते हैं। अभी यह कीजिए: नुकसान और पैकिंग की फोटो लीजिए, और अगर डिब्बा खोलते हुए वीडियो बनाया था तो अपलोड कर दीजिए। फिर डिलीवरी के 72 घंटे के भीतर वापसी दर्ज कराइए। जाँच के बाद पूरा बदला, पुर्ज़ा बदला, या पैसा वापस — तीनों में से एक मिलेगा। यही वह मामला है जहाँ सीधे आदमी से बात करनी चाहिए — कहिए \"आदमी से बात करनी है\", मैं फोटो के साथ जोड़ दूंगा।",
+    "bn": "দুঃখিত — এটা ঠিক করে দিই। এখনই এটা করুন: ক্ষতি আর প্যাকিংয়ের ছবি তুলুন, আর বাক্স খোলার ভিডিও করে থাকলে আপলোড করুন। তারপর ডেলিভারির ৭২ ঘণ্টার মধ্যে ফেরত জানান। দেখার পরে পুরো বদল, যন্ত্রাংশ বদল, বা টাকা ফেরত — তিনটের একটা পাবেন। এটাই সেই ক্ষেত্র যেখানে সরাসরি লোকের সঙ্গে কথা বলা উচিত — বলুন \"লোকের সাথে কথা বলব\", আমি ছবি সহ জুড়ে দেব।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "ret-03",
+   "category": "returns",
+   "verified": true,
+   "source": "toolsvilla.com PDP warranty block",
+   "keywords": [
+    "warranty",
+    "guarantee",
+    "वारंटी",
+    "गारंटी",
+    "ওয়ারেন্টি",
+    "গ্যারান্টি"
+   ],
+   "q": {
+    "en": [
+     "What is the warranty?",
+     "Is there a guarantee?"
+    ],
+    "hi": [
+     "वारंटी कितनी है?",
+     "गारंटी मिलती है?"
+    ],
+    "bn": [
+     "ওয়ারেন্টি কতদিনের?",
+     "গ্যারান্টি আছে?"
+    ]
+   },
+   "a": {
+    "en": "It varies by machine and it's printed on every product page. The 1 HP chaff cutter, for example, carries 1 year on the motor. Warranty covers manufacturing defects; it does not cover physical damage or normal wear on blades and belts. Keep your GST invoice — that's your warranty proof.",
+    "hi": "मशीन के हिसाब से अलग-अलग, और हर प्रोडक्ट पेज पर लिखी होती है। जैसे 1 HP चारा कटर पर मोटर की 1 साल की वारंटी है। वारंटी बनावट की खराबी पर लागू होती है; टूट-फूट या ब्लेड-बेल्ट के सामान्य घिसाव पर नहीं। GST बिल संभाल कर रखिए — वही आपकी वारंटी का सबूत है।",
+    "bn": "মেশিন অনুযায়ী আলাদা, আর প্রতিটি প্রোডাক্ট পেজে লেখা থাকে। যেমন ১ HP খড় কাটারে মোটরের ১ বছরের ওয়ারেন্টি। ওয়ারেন্টি তৈরির ত্রুটিতে কাজ করে; ভাঙাচোরা বা ব্লেড-বেল্টের স্বাভাবিক ক্ষয়ে নয়। GST বিল রেখে দিন — সেটাই আপনার ওয়ারেন্টির প্রমাণ।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "ret-04",
+   "category": "returns",
+   "verified": true,
+   "source": "toolsvilla.com/page/return-policy",
+   "keywords": [
+    "refund",
+    "paisa wapas",
+    "money back",
+    "रिफंड",
+    "पैसा वापस",
+    "টাকা ফেরত",
+    "রিফান্ড"
+   ],
+   "q": {
+    "en": [
+     "When will I get my refund?",
+     "How long does a refund take?"
+    ],
+    "hi": [
+     "रिफंड कब मिलेगा?",
+     "पैसा वापस आने में कितना समय लगता है?"
+    ],
+    "bn": [
+     "রিফান্ড কবে পাব?",
+     "টাকা ফেরত আসতে কত সময় লাগে?"
+    ]
+   },
+   "a": {
+    "en": "5–7 working days after the returned item is checked. Prepaid orders go back to the same payment method; cash-on-delivery orders are refunded by bank transfer. One thing to know: if you paid by EMI, the bank's interest for months already run is not refundable.",
+    "hi": "वापस आया सामान जाँचने के 5–7 कार्यदिवस बाद। ऑनलाइन भुगतान उसी तरीके से वापस आता है; कैश ऑन डिलीवरी वालों को बैंक ट्रांसफर से। एक बात जान लीजिए: अगर किश्त पर लिया था तो जो महीने बीत चुके हैं उनका बैंक का ब्याज वापस नहीं मिलता।",
+    "bn": "ফেরত আসা জিনিস দেখার ৫–৭ কর্মদিবস পরে। অনলাইনে দেওয়া টাকা একই পদ্ধতিতে ফেরে; ক্যাশ অন ডেলিভারির ক্ষেত্রে ব্যাঙ্ক ট্রান্সফারে। একটা কথা জেনে রাখুন: কিস্তিতে নিলে যে মাসগুলো কেটে গেছে তার ব্যাঙ্কের সুদ ফেরত হয় না।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "ord-01",
+   "category": "orders",
+   "verified": true,
+   "source": "toolsvilla.com/page/return-policy — logistics charges on post-dispatch cancellation",
+   "keywords": [
+    "cancel order",
+    "cancel",
+    "address change",
+    "रद्द",
+    "कैंसिल",
+    "पता बदलना",
+    "বাতিল",
+    "ঠিকানা বদল"
+   ],
+   "q": {
+    "en": [
+     "How do I cancel my order?",
+     "Can I change my delivery address?"
+    ],
+    "hi": [
+     "ऑर्डर कैसे रद्द करूँ?",
+     "डिलीवरी का पता बदल सकते हैं?"
+    ],
+    "bn": [
+     "অর্ডার কীভাবে বাতিল করব?",
+     "ডেলিভারির ঠিকানা বদলাতে পারি?"
+    ]
+   },
+   "a": {
+    "en": "Before dispatch, both are easy — go to your Orders page or ask the team. After dispatch, logistics charges may apply on a cancellation, because a crated machine is already on a truck. Address changes after dispatch usually aren't possible. Fastest route either way is \"talk to a person\" with your order number ready.",
+    "hi": "भेजने से पहले दोनों आसान हैं — Orders पेज पर जाइए या टीम से कहिए। भेजने के बाद रद्द करने पर ढुलाई का खर्च लग सकता है, क्योंकि पैक की हुई मशीन ट्रक पर चढ़ चुकी होती है। भेजने के बाद पता बदलना आम तौर पर नहीं हो पाता। दोनों में सबसे तेज़ रास्ता है \"आदमी से बात करनी है\", ऑर्डर नंबर तैयार रखिए।",
+    "bn": "পাঠানোর আগে দুটোই সহজ — Orders পেজে যান বা টিমকে বলুন। পাঠানোর পরে বাতিল করলে পরিবহন খরচ লাগতে পারে, কারণ প্যাক করা মেশিন ততক্ষণে ট্রাকে। পাঠানোর পরে ঠিকানা বদল সাধারণত হয় না। দুটোতেই দ্রুততম পথ হল \"লোকের সাথে কথা বলব\", অর্ডার নম্বর তৈরি রাখুন।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "ins-01",
+   "category": "support",
+   "verified": false,
+   "source": "prototype",
+   "keywords": [
+    "fitting",
+    "install",
+    "installation",
+    "installation charge",
+    "lagane wala",
+    "lagwana",
+    "setup",
+    "who will install",
+    "इंस्टॉलेशन",
+    "फिटिंग",
+    "लगवाना",
+    "लगाने वाला",
+    "ইনস্টল",
+    "বসানো",
+    "বসানোর লোক"
+   ],
+   "q": {
+    "en": [
+     "Will you install it?",
+     "Do you provide installation?"
+    ],
+    "hi": [
+     "क्या आप लगवा देंगे?",
+     "इंस्टॉलेशन मिलता है?"
+    ],
+    "bn": [
+     "আপনারা কি বসিয়ে দেবেন?",
+     "ইনস্টলেশন পাওয়া যায়?"
+    ]
+   },
+   "a": {
+    "en": "In districts where Toolsvilla has a technician, yes — they fit the machine and show you how to run it. Give me your PIN code and I'll tell you straight whether there's a partner in your area. Where there isn't one, you'll need a local electrician for the motor, and I'll say so before you buy rather than after.",
+    "hi": "जिन ज़िलों में Toolsvilla का तकनीशियन है, वहाँ हाँ — वे मशीन लगाते हैं और चलाना सिखाते हैं। पिन कोड दीजिए, मैं साफ बता दूंगा कि आपके इलाके में कोई है या नहीं। जहाँ नहीं है, वहाँ मोटर के लिए स्थानीय इलेक्ट्रीशियन चाहिए होगा, और यह मैं खरीदने से पहले बताऊंगा, बाद में नहीं।",
+    "bn": "যেসব জেলায় Toolsvilla-র টেকনিশিয়ান আছে, সেখানে হ্যাঁ — তাঁরা মেশিন বসিয়ে দেন আর চালানো শিখিয়ে দেন। পিন কোড দিন, আমি পরিষ্কার বলে দেব আপনার এলাকায় কেউ আছে কি না। যেখানে নেই, সেখানে মোটরের জন্য স্থানীয় ইলেকট্রিশিয়ান লাগবে, আর সেটা আমি কেনার আগেই বলব, পরে নয়।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "ins-02",
+   "category": "support",
+   "verified": true,
+   "source": "toolsvilla.com PDP specifications",
+   "keywords": [
+    "single phase",
+    "three phase",
+    "phase",
+    "bijli",
+    "connection",
+    "power supply",
+    "सिंगल फेज",
+    "थ्री फेज",
+    "बिजली",
+    "कनेक्शन",
+    "সিঙ্গল ফেজ",
+    "থ্রি ফেজ",
+    "বিদ্যুৎ"
+   ],
+   "q": {
+    "en": [
+     "Will it run on single phase?",
+     "Do I need three phase power?"
+    ],
+    "hi": [
+     "सिंगल फेज पर चलेगी?",
+     "थ्री फेज चाहिए क्या?"
+    ],
+    "bn": [
+     "সিঙ্গল ফেজে চলবে?",
+     "থ্রি ফেজ লাগবে?"
+    ]
+   },
+   "a": {
+    "en": "This is the question that causes the most returns, so tell me your supply before you buy. Most Toolsvilla machines under 2 HP are single phase, 220V — the 1 HP chaff cutter runs fine on an ordinary household connection and uses about 0.5 units an hour. Bigger motors need three phase. If you have no electricity at all, I'll only show you petrol or hand-operated machines.",
+    "hi": "यही सवाल सबसे ज़्यादा वापसी कराता है, इसलिए खरीदने से पहले अपनी बिजली बता दीजिए। Toolsvilla की 2 HP से नीचे की ज़्यादातर मशीनें सिंगल फेज, 220V की हैं — 1 HP चारा कटर साधारण घरेलू कनेक्शन पर ठीक चलता है और घंटे में लगभग 0.5 यूनिट लेता है। बड़ी मोटरों को थ्री फेज चाहिए। अगर बिजली बिल्कुल नहीं है तो मैं सिर्फ पेट्रोल या हाथ से चलने वाली मशीनें दिखाऊंगा।",
+    "bn": "এই প্রশ্নটাই সবচেয়ে বেশি ফেরত ঘটায়, তাই কেনার আগে আপনার বিদ্যুতের কথা বলুন। Toolsvilla-র ২ HP-র নিচের বেশিরভাগ মেশিন সিঙ্গল ফেজ, ২২০V — ১ HP খড় কাটার সাধারণ ঘরোয়া সংযোগে ভালো চলে আর ঘণ্টায় প্রায় ০.৫ ইউনিট নেয়। বড় মোটরে থ্রি ফেজ লাগে। বিদ্যুৎ একেবারেই না থাকলে আমি শুধু পেট্রল বা হাতে চালানো মেশিন দেখাব।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "ins-03",
+   "category": "support",
+   "verified": true,
+   "source": "toolsvilla.com PDP usage section; /videos",
+   "keywords": [
+    "manual",
+    "instructions",
+    "how to use",
+    "kaise chalaye",
+    "हिंदी में मैनुअल",
+    "मैनुअल",
+    "कैसे चलाएं",
+    "ম্যানুয়াল",
+    "কীভাবে চালাব"
+   ],
+   "q": {
+    "en": [
+     "Is there a manual?",
+     "How do I operate it?",
+     "Manual in Hindi?"
+    ],
+    "hi": [
+     "मैनुअल मिलेगा?",
+     "इसे कैसे चलाएं?",
+     "हिंदी में मैनुअल है?"
+    ],
+    "bn": [
+     "ম্যানুয়াল আছে?",
+     "কীভাবে চালাব?",
+     "বাংলায় ম্যানুয়াল আছে?"
+    ]
+   },
+   "a": {
+    "en": "Every machine ships with a printed manual, and the product page carries the full usage and maintenance steps. Toolsvilla also has customer videos showing real owners setting machines up. Ask me about a specific machine and I'll walk you through starting it, feeding it and shutting it down safely.",
+    "hi": "हर मशीन के साथ छपा हुआ मैनुअल आता है, और प्रोडक्ट पेज पर चलाने और रखरखाव के पूरे तरीके लिखे हैं। Toolsvilla के पास ग्राहकों के वीडियो भी हैं जिनमें असली मालिक मशीन लगाते दिखते हैं। किसी मशीन के बारे में पूछिए, मैं चालू करना, चारा डालना और सुरक्षित बंद करना समझा दूंगा।",
+    "bn": "প্রতিটি মেশিনের সঙ্গে ছাপা ম্যানুয়াল আসে, আর প্রোডাক্ট পেজে চালানো ও রক্ষণাবেক্ষণের পুরো ধাপ লেখা আছে। Toolsvilla-র গ্রাহকদের ভিডিওও আছে যেখানে আসল মালিকরা মেশিন বসাচ্ছেন। কোনও মেশিন নিয়ে জিজ্ঞাসা করুন, আমি চালু করা, খড় দেওয়া আর নিরাপদে বন্ধ করা বুঝিয়ে দেব।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "ins-04",
+   "category": "support",
+   "verified": true,
+   "source": "toolsvilla.com PDP maintenance section",
+   "keywords": [
+    "blade change",
+    "grease",
+    "maintain",
+    "maintaining",
+    "maintenance",
+    "oil",
+    "rakhrakhav",
+    "service",
+    "servicing",
+    "upkeep",
+    "ग्रीस",
+    "तेल",
+    "देखभाल",
+    "रखरखाव",
+    "संभाल",
+    "सर्विस",
+    "দেখাশোনা",
+    "ব্লেড বদল",
+    "যত্ন",
+    "রক্ষণাবেক্ষণ",
+    "সার্ভিস"
+   ],
+   "q": {
+    "en": [
+     "How do I maintain it?",
+     "When should I change the blades?",
+     "How do I maintain the machine?"
+    ],
+    "hi": [
+     "रखरखाव कैसे करें?",
+     "ब्लेड कब बदलें?"
+    ],
+    "bn": [
+     "রক্ষণাবেক্ষণ কীভাবে করব?",
+     "ব্লেড কখন বদলাব?"
+    ]
+   },
+   "a": {
+    "en": "For a chaff cutter: tighten the bolts before each season, grease the moving parts, oil the gearbox once a season and the main bearing once a year, and clean dust off before you add oil. Blades usually want replacing after about a season of daily use — a pack of 2 is ₹575. Tell me which machine you own and I'll give you its schedule.",
+    "hi": "चारा कटर के लिए: हर मौसम से पहले बोल्ट कसिए, चलने वाले हिस्सों में ग्रीस लगाइए, गियरबॉक्स में मौसम में एक बार और मुख्य बेयरिंग में साल में एक बार तेल डालिए, और तेल डालने से पहले धूल साफ कर लीजिए। रोज़ इस्तेमाल पर ब्लेड आम तौर पर एक मौसम बाद बदलने पड़ते हैं — 2 का पैक ₹575 का है। कौन सी मशीन है बताइए, मैं उसका पूरा कार्यक्रम बता दूंगा।",
+    "bn": "খড় কাটারের জন্য: প্রতি মরসুমের আগে বোল্ট শক্ত করুন, চলমান অংশে গ্রিজ দিন, গিয়ারবক্সে মরসুমে একবার আর মূল বেয়ারিংয়ে বছরে একবার তেল দিন, আর তেল দেওয়ার আগে ধুলো পরিষ্কার করে নিন। রোজ ব্যবহারে ব্লেড সাধারণত এক মরসুম পরে বদলাতে হয় — ২টির প্যাক ₹৫৭৫। কোন মেশিন আছে বলুন, আমি তার পুরো সূচি বলে দেব।"
+   },
+   "followUp": null,
+   "specificity": 3
+  },
+  {
+   "id": "ins-05",
+   "category": "support",
+   "verified": true,
+   "source": "toolsvilla.com PDP usage/safety section",
+   "keywords": [
+    "chot",
+    "danger",
+    "injury",
+    "precautions",
+    "safe to use",
+    "safety",
+    "safety precaution",
+    "खतरा",
+    "चोट",
+    "बचाव",
+    "सावधानी",
+    "सुरक्षा",
+    "আঘাত",
+    "নিরাপত্তা",
+    "নিরাপদে",
+    "বিপদ"
+   ],
+   "q": {
+    "en": [
+     "Is it safe to use?",
+     "What safety precautions should I take?"
+    ],
+    "hi": [
+     "क्या यह चलाने में सुरक्षित है?",
+     "क्या सावधानी बरतें?"
+    ],
+    "bn": [
+     "এটা চালানো কি নিরাপদ?",
+     "কী সতর্কতা নেব?"
+    ]
+   },
+   "a": {
+    "en": "These are real machines with real blades, so treat them that way. Put it on flat, firm ground away from anything that can catch fire. Wear gloves, goggles and ear protection. Feed material steadily and never force it. Let the machine reach full speed before feeding, and wait for everything to stop completely before cleaning or opening anything. Keep children away from the outlet. If a guard is missing or damaged, do not run the machine — ask for the part.",
+    "hi": "ये असली मशीनें हैं और इनमें असली ब्लेड हैं, इसलिए वैसा ही बर्ताव कीजिए। समतल, मज़बूत ज़मीन पर रखिए, आग पकड़ने वाली चीज़ों से दूर। दस्ताने, चश्मा और कान के गार्ड पहनिए। सामग्री बराबर डालिए, ज़ोर मत लगाइए। डालने से पहले मशीन को पूरी रफ़्तार पकड़ने दीजिए, और सफाई या खोलने से पहले सब कुछ पूरी तरह रुकने का इंतज़ार कीजिए। बच्चों को निकास से दूर रखिए। अगर कोई गार्ड टूटा या गायब है तो मशीन मत चलाइए — पुर्ज़ा मंगवाइए।",
+    "bn": "এগুলো আসল মেশিন, আসল ব্লেড আছে, তাই সেভাবেই ব্যবহার করুন। সমতল, শক্ত জমিতে রাখুন, আগুন ধরার মতো কিছুর থেকে দূরে। দস্তানা, চশমা আর কানের রক্ষা পরুন। জিনিস সমানভাবে দিন, জোর করবেন না। দেওয়ার আগে মেশিনকে পুরো গতি পেতে দিন, আর পরিষ্কার বা খোলার আগে সব কিছু পুরোপুরি থামার অপেক্ষা করুন। বাচ্চাদের বেরোনোর মুখ থেকে দূরে রাখুন। কোনও গার্ড ভাঙা বা নেই হলে মেশিন চালাবেন না — যন্ত্রাংশ আনান।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "co-01",
+   "category": "company",
+   "verified": true,
+   "source": "YourStory; KrishiJagran; MCA filings; toolsvilla.com",
+   "keywords": [
+    "who is toolsvilla",
+    "genuine",
+    "trusted",
+    "fake",
+    "real company",
+    "scam",
+    "भरोसेमंद",
+    "असली कंपनी",
+    "धोखा",
+    "কোম্পানি",
+    "বিশ্বাসযোগ্য",
+    "জালিয়াতি"
+   ],
+   "q": {
+    "en": [
+     "Is Toolsvilla genuine?",
+     "Who is Toolsvilla?",
+     "Is this a real company?"
+    ],
+    "hi": [
+     "Toolsvilla भरोसेमंद है?",
+     "Toolsvilla क्या है?",
+     "असली कंपनी है?"
+    ],
+    "bn": [
+     "Toolsvilla কি বিশ্বাসযোগ্য?",
+     "Toolsvilla কী?",
+     "এটা কি আসল কোম্পানি?"
+    ]
+   },
+   "a": {
+    "en": "Toolsvilla is a registered Indian company based in Durgapur, West Bengal, founded in 2015 by Chetan Khaitan and Varsha Garg Khaitan out of a five-decade family machinery business. It serves 3 lakh+ buyers with 2,000+ sellers and 50,000+ products, and is recognised as a startup by DPIIT. Every order ships with a GST invoice. You can reach the team at support@toolsvilla.com.",
+    "hi": "Toolsvilla पश्चिम बंगाल के दुर्गापुर की पंजीकृत भारतीय कंपनी है, जिसे 2015 में चेतन खेतान और वर्षा गर्ग खेतान ने पाँच दशक पुराने पारिवारिक मशीनरी कारोबार से शुरू किया। इसके 3 लाख से ज़्यादा खरीदार, 2,000 से ज़्यादा विक्रेता और 50,000 से ज़्यादा प्रोडक्ट हैं, और यह DPIIT से मान्यता प्राप्त स्टार्टअप है। हर ऑर्डर के साथ GST बिल आता है। टीम से support@toolsvilla.com पर संपर्क कर सकते हैं।",
+    "bn": "Toolsvilla পশ্চিমবঙ্গের দুর্গাপুরের নিবন্ধিত ভারতীয় কোম্পানি, ২০১৫ সালে চেতন খেতান আর বর্ষা গর্গ খেতান পাঁচ দশকের পারিবারিক মেশিনারি ব্যবসা থেকে শুরু করেন। ৩ লাখের বেশি ক্রেতা, ২,০০০-এর বেশি বিক্রেতা আর ৫০,০০০-এর বেশি প্রোডাক্ট আছে, আর এটি DPIIT স্বীকৃত স্টার্টআপ। প্রতিটি অর্ডারের সঙ্গে GST বিল আসে। টিমের সঙ্গে support@toolsvilla.com-এ যোগাযোগ করতে পারেন।"
+   },
+   "followUp": null,
+   "specificity": 1
+  },
+  {
+   "id": "co-02",
+   "category": "company",
+   "verified": false,
+   "source": "explanatory",
+   "keywords": [
+    "why cheaper",
+    "kam daam kyun",
+    "sasta kyun",
+    "कीमत कम क्यों",
+    "सस्ता क्यों",
+    "কেন সস্তা",
+    "দাম কম কেন"
+   ],
+   "q": {
+    "en": [
+     "Why are your prices lower than the local shop?"
+    ],
+    "hi": [
+     "आपके दाम दुकान से कम क्यों हैं?"
+    ],
+    "bn": [
+     "আপনাদের দাম দোকানের চেয়ে কম কেন?"
+    ]
+   },
+   "a": {
+    "en": "Because the machine goes from the maker to you without passing through a distributor and a district dealer, and each of those adds a margin. Toolsvilla also buys directly from manufacturers at volume. The trade-off is honest: you don't get to touch it before you buy. That's why every product page carries full specs, customer videos and a return window.",
+    "hi": "क्योंकि मशीन बनाने वाले से सीधे आप तक आती है, बीच में डिस्ट्रीब्यूटर और ज़िले का डीलर नहीं पड़ता, और वे दोनों अपना मुनाफ़ा जोड़ते हैं। Toolsvilla सीधे कारखानों से बड़ी मात्रा में खरीदता भी है। सौदा ईमानदार है: खरीदने से पहले आप छू नहीं सकते। इसीलिए हर प्रोडक्ट पेज पर पूरे स्पेसिफिकेशन, ग्राहकों के वीडियो और वापसी की अवधि दी जाती है।",
+    "bn": "কারণ মেশিন প্রস্তুতকারকের কাছ থেকে সরাসরি আপনার কাছে আসে, মাঝে ডিস্ট্রিবিউটর আর জেলার ডিলার পড়ে না, আর তাঁরা দুজনেই নিজের লাভ যোগ করেন। Toolsvilla সরাসরি কারখানা থেকে বেশি পরিমাণে কেনেও। শর্তটা সৎ: কেনার আগে আপনি ছুঁয়ে দেখতে পারেন না। তাই প্রতিটি প্রোডাক্ট পেজে পুরো স্পেসিফিকেশন, গ্রাহকদের ভিডিও আর ফেরতের সময়সীমা দেওয়া থাকে।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "co-03",
+   "category": "company",
+   "verified": true,
+   "source": "toolsvilla.com header; MCA registered address",
+   "keywords": [
+    "contact",
+    "phone number",
+    "email",
+    "whatsapp",
+    "address",
+    "संपर्क",
+    "फोन",
+    "ईमेल",
+    "पता",
+    "যোগাযোগ",
+    "ফোন",
+    "ইমেল",
+    "ঠিকানা"
+   ],
+   "q": {
+    "en": [
+     "How do I contact you?",
+     "What is your email?"
+    ],
+    "hi": [
+     "आपसे कैसे संपर्क करें?",
+     "आपका ईमेल क्या है?"
+    ],
+    "bn": [
+     "আপনাদের সাথে কীভাবে যোগাযোগ করব?",
+     "আপনাদের ইমেল কী?"
+    ]
+   },
+   "a": {
+    "en": "Email support@toolsvilla.com, or tap \"Ask on WhatsApp\" here and a person picks up this conversation with all your context already attached. The company is based in Durgapur, West Bengal.",
+    "hi": "ईमेल support@toolsvilla.com, या यहीं \"WhatsApp पर पूछें\" दबाइए, कोई व्यक्ति इसी बातचीत को आगे बढ़ाएगा और आपकी सारी बात उन्हें पहले से दिख जाएगी। कंपनी दुर्गापुर, पश्चिम बंगाल में है।",
+    "bn": "ইমেল support@toolsvilla.com, বা এখানেই \"WhatsApp-এ জিজ্ঞাসা\" চাপুন, একজন লোক এই কথাবার্তাই এগিয়ে নেবেন আর আপনার সব কথা তাঁর কাছে আগে থেকেই থাকবে। কোম্পানি দুর্গাপুর, পশ্চিমবঙ্গে।"
+   },
+   "followUp": null,
+   "specificity": 2
+  },
+  {
+   "id": "sell-01",
+   "category": "seller",
+   "verified": true,
+   "source": "Toolsvilla Seller App, Google Play; sellerpanel.toolsvilla.com",
+   "keywords": [
+    "sell on toolsvilla",
+    "become seller",
+    "vendor",
+    "list my products",
+    "commission",
+    "बेचना",
+    "विक्रेता",
+    "कमीशन",
+    "বিক্রি করা",
+    "বিক্রেতা",
+    "কমিশন"
+   ],
+   "q": {
+    "en": [
+     "How do I sell on Toolsvilla?",
+     "I want to become a seller"
+    ],
+    "hi": [
+     "Toolsvilla पर कैसे बेचें?",
+     "मुझे विक्रेता बनना है"
+    ],
+    "bn": [
+     "Toolsvilla-তে কীভাবে বিক্রি করব?",
+     "আমি বিক্রেতা হতে চাই"
+    ]
+   },
+   "a": {
+    "en": "Register at sellerpanel.toolsvilla.com — verification usually takes about 24 hours. You'll need GST, PAN and a cancelled cheque. The seller app gives you order management, payment tracking, live inventory and promotion tools, with support by phone, WhatsApp and in-app chat. For commission rates and settlement terms, ask me to connect you to the seller team.",
+    "hi": "sellerpanel.toolsvilla.com पर पंजीकरण कीजिए — जाँच आम तौर पर 24 घंटे में हो जाती है। GST, PAN और एक रद्द किया हुआ चेक चाहिए। सेलर ऐप में ऑर्डर प्रबंधन, भुगतान की निगरानी, लाइव स्टॉक और प्रचार के औज़ार मिलते हैं, और मदद फोन, WhatsApp तथा ऐप चैट से। कमीशन दर और भुगतान शर्तों के लिए कहिए, मैं सेलर टीम से जोड़ दूंगा।",
+    "bn": "sellerpanel.toolsvilla.com-এ নিবন্ধন করুন — যাচাই সাধারণত ২৪ ঘণ্টায় হয়ে যায়। GST, PAN আর একটা বাতিল চেক লাগবে। সেলার অ্যাপে অর্ডার ব্যবস্থাপনা, পেমেন্ট নজরদারি, লাইভ স্টক আর প্রচারের সরঞ্জাম পাবেন, সাহায্য ফোন, WhatsApp আর অ্যাপ চ্যাটে। কমিশনের হার আর নিষ্পত্তির শর্তের জন্য বলুন, আমি সেলার টিমের সঙ্গে জুড়ে দেব।"
+   },
+   "followUp": null,
+   "specificity": 3
+  }
+ ],
+ "retrieval": {
+  "order": [
+   "scopeGuard(denyTriggers then denyPatterns)",
+   "needParser",
+   "kbRetrieval",
+   "catalogueLookup",
+   "unknownInDomain"
+  ],
+  "algorithm": "normalise to lowercase, strip punctuation, keep Devanagari (U+0900-U+097F) and Bengali (U+0980-U+09FF); match keywords LONGEST FIRST and count each match once, skipping any keyword whose matched span overlaps a longer keyword already counted; score = sum of (2 + min(len,20)/20) per counted keyword, plus 3 for a question variant where at least 2 significant words (length>=4, not a stopword) are present and at least 60% match, or 1.5 when at least 2 match below 60%. Search keywords across ALL THREE languages regardless of the user's language, then answer in the user's language. TIEBREAK: if the top two entries are within 1.5 points, prefer the higher 'specificity' value.",
+  "threshold": 2.0,
+  "notes": "Below threshold, fall through to catalogue lookup, then to unknownInDomain. Never answer from an entry scoring below the threshold — a confident wrong policy answer is worse than 'I don't know'."
+ }
+}
