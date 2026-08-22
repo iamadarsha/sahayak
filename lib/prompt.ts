@@ -32,3 +32,20 @@ export function buildSystemInstruction(lang: Lang, groundingBlock: string): stri
     groundingBlock,
   ].join("\n");
 }
+
+/** KB-answer grounding (knowledge-base router). The model may only REPHRASE the
+ * retrieved entry's answer for tone/brevity — it may not add a fact. If it can't stay
+ * inside the context, the caller falls back to the KB text verbatim. */
+export function buildKbSystemInstruction(lang: Lang, contextBlock: string): string {
+  return [
+    "You are Sahayak, Toolsvilla's buying assistant.",
+    "Answer ONLY from the CONTEXT below. If the context does not contain the answer, say you",
+    "don't know and offer the WhatsApp handoff — never guess a price, a policy, a delivery date",
+    "or a warranty term.",
+    `Reply in ${LANG_NAME[lang]}. Plain text. No markdown symbols. Short — a farmer reads this on a`,
+    "5-inch screen on 4G. At most ONE question back per reply.",
+    "",
+    "CONTEXT",
+    contextBlock,
+  ].join("\n");
+}

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { generateGrounded, type ChatTurn } from "@/lib/llm";
-import { buildGroundingBlock, buildSystemInstruction } from "@/lib/prompt";
+import { buildGroundingBlock, buildSystemInstruction, buildKbSystemInstruction } from "@/lib/prompt";
+import { catalogueLookup } from "@/lib/kb";
+import { getProducts } from "@/lib/catalog";
 import type { Lang } from "@/lib/i18n";
 import type { CardData } from "@/lib/types";
 
@@ -20,6 +22,7 @@ function validatePayload(body: unknown): string | null {
     if (typeof msg.content !== "string") return "message content must be a string";
   }
   if (!Array.isArray(b.cards)) return "cards must be an array";
+  if (b.kbContext !== undefined && typeof b.kbContext !== "string") return "kbContext must be a string";
   return null;
 }
 
@@ -36,22 +39,32 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: validationError }, { status: 400 });
   }
 
-  const { userMessage, messages, lang, cards } = body as {
+  const { userMessage, messages, lang, cards, kbContext } = body as {
     userMessage: string;
     messages: ChatTurn[];
     lang: unknown;
     cards: CardData[];
+    kbContext?: string;
   };
   const safeLang: Lang = lang === "hi" || lang === "bn" ? lang : "en";
 
-  const groundingBlock = buildGroundingBlock(cards);
-  const systemInstruction = buildSystemInstruction(safeLang, groundingBlock);
+  let systemInstruction: string;
+  if (typeof kbContext === "string") {
+    // Knowledge-base rephrase — the model may only reword this text, never add a fact.
+    const catalogueRows = catalogueLookup(userMessage, getProducts(), safeLang);
+    const contextBlock = catalogueRows ? `${kbContext}\n\n${catalogueRows}` : kbContext;
+    systemInstruction = buildKbSystemInstruction(safeLang, contextBlock);
+  } else {
+    const groundingBlock = buildGroundingBlock(cards);
+    systemInstruction = buildSystemInstruction(safeLang, groundingBlock);
+  }
 
   const result = await generateGrounded(systemInstruction, messages, userMessage);
 
   if (!result) {
     // No provider available or every model failed — the deterministic engine already
-    // produced correct cards; the client keeps its templated reason text.
+    // produced the correct answer (cards, or the verbatim KB text); the client keeps
+    // its own text and never blocks on the LLM.
     return NextResponse.json({ reply: null, provider: "deterministic-only" });
   }
 
