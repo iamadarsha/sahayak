@@ -63,7 +63,11 @@
   --caution-container: #FBF0DC;
   --critical: #C0342B;
   --label: #000000;
-  --label-secondary: rgba(60,60,67,0.60);
+  /* DESIGN.md specifies rgba(60,60,67,0.60) — Apple's literal secondaryLabel value.
+     On web that measures 3.43:1 on white, below WCAG AA's 4.5:1 for body-sized text
+     (iOS doesn't hold secondary labels to that bar the same way). Nudged to 0.75 to
+     clear AA with margin while keeping the same "muted, subordinate to label" role. */
+  --label-secondary: rgba(60,60,67,0.75);
   --label-tertiary: rgba(60,60,67,0.30);
   --background: #FFFFFF;
   --background-secondary: #F2F2F7;
