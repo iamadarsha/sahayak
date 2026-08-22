@@ -125,7 +125,12 @@ export function Chat({ lang, initialText }: { lang: Lang; initialText: string })
         } else if (data.routed.kind === "kb") {
           consecutiveUnmatchedRef.current = 0;
           const kbText = data.routed.text ?? "";
-          const grounded = await fetchGroundedReply(userText, [], kbText);
+          // verified:false entries carry a hedge the humans who wrote them chose
+          // deliberately ("I can't promise a figure", "reimbursed after you buy").
+          // An LLM asked to shorten that text reliably compresses the hedge away and
+          // turns it into a confident claim — so unverified answers skip rephrasing
+          // entirely and always render exactly as authored.
+          const grounded = data.routed.verified ? await fetchGroundedReply(userText, [], kbText) : null;
           const finalText = grounded ?? kbText;
           setMessages((m) => [
             ...m,
